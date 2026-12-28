@@ -128,6 +128,16 @@
         </div>
 
         <article class="proyecto" aria-labelledby="proyecto-cetis">
+          <div class="proyecto__cabecera">
+            <h3 id="proyecto-cetis">CETIS <span class="estado">MVP</span></h3>
+            <p class="proyecto__subtitulo">Centro Terapéutico de Intervención en Salud</p>
+            <p class="proyecto__meta">Proyecto individual para un centro real. Rol: Full Stack Developer</p>
+            <p>
+              Sistema de gestión para un centro terapéutico real. Digitaliza y centraliza los turnos,
+              las agendas y los datos de pacientes y profesionales.
+            </p>
+          </div>
+
           <div class="diagrama" role="group" aria-label="Capas de CETIS">
             <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
               <span class="capa__nombre">Interfaces</span>
@@ -150,17 +160,10 @@
                 <span>Pacientes, profesionales y turnos</span>
               </span>
             </button>
+            <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__info">
-            <h3 id="proyecto-cetis">CETIS <span class="estado">MVP</span></h3>
-            <p class="proyecto__subtitulo">Centro Terapéutico de Intervención en Salud</p>
-            <p class="proyecto__meta">Proyecto individual para un centro real. Rol: Full Stack Developer</p>
-            <p>
-              Sistema de gestión para un centro terapéutico real. Digitaliza y centraliza los turnos,
-              las agendas y los datos de pacientes y profesionales.
-            </p>
-
+          <div class="proyecto__detalle">
             <h4 class="proyecto__titulito">Mi aporte</h4>
             <p>Hice el proyecto completo: estructura, frontend, backend y base de datos.</p>
             <ul class="proyecto__lista">
@@ -171,7 +174,17 @@
             </ul>
             <!-- PENDIENTE (Felipe): agregar "Desafío" (problema difícil y cómo lo resolví)
                  y "Decisión técnica" (qué elegí y por qué), con la misma estructura que Avengers. -->
-            <!-- PENDIENTE (Felipe): capturas de la web de pacientes, del panel y de la PWA, con datos ficticios. -->
+            <!-- PENDIENTE (Felipe): capturas de la web de pacientes, del panel y de la PWA, con datos ficticios.
+                 Plantilla (ver "Capturas" en el README). Va acá, antes de las tecnologías:
+            <div class="capturas">
+              <figure class="captura">
+                <img src="assets/images/proyectos/cetis-recepcion.webp" width="1280" height="800"
+                     loading="lazy" decoding="async"
+                     alt="Panel de recepción de CETIS con la agenda del día de un profesional.">
+                <figcaption>Panel de recepción</figcaption>
+              </figure>
+            </div>
+            -->
 
             <ul class="tecnologias" aria-label="Tecnologías de CETIS">
               <li data-capas="interfaz">Next.js</li>
@@ -195,6 +208,15 @@
         </article>
 
         <article class="proyecto" aria-labelledby="proyecto-estudioya">
+          <div class="proyecto__cabecera">
+            <h3 id="proyecto-estudioya">EstudioYA <span class="estado">MVP en desarrollo</span></h3>
+            <p class="proyecto__subtitulo">Plataforma de clases particulares</p>
+            <p class="proyecto__meta">Proyecto en equipo de tres personas. Rol: Full Stack Developer</p>
+            <p>
+              Conecta estudiantes y profesores para buscar, publicar y contratar clases particulares.
+            </p>
+          </div>
+
           <div class="diagrama" role="group" aria-label="Capas de EstudioYA">
             <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
               <span class="capa__nombre">Interfaz</span>
@@ -217,16 +239,10 @@
                 <span>Base de datos relacional</span>
               </span>
             </button>
+            <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__info">
-            <h3 id="proyecto-estudioya">EstudioYA <span class="estado">MVP en desarrollo</span></h3>
-            <p class="proyecto__subtitulo">Plataforma de clases particulares</p>
-            <p class="proyecto__meta">Proyecto en equipo de tres personas. Rol: Full Stack Developer</p>
-            <p>
-              Conecta estudiantes y profesores para buscar, publicar y contratar clases particulares.
-            </p>
-
+          <div class="proyecto__detalle">
             <h4 class="proyecto__titulito">Mi aporte</h4>
             <ul class="proyecto__lista">
               <li>Registro, login y logout con rutas privadas.</li>
@@ -247,7 +263,7 @@
               investigación documentada; los pagos de reservas y suscripciones quedaron en el roadmap.
             </p>
             <!-- PENDIENTE (Felipe): contar qué fallaba con Mercado Pago y cómo lo destrabamos. -->
-            <!-- PENDIENTE (Felipe): captura del login. -->
+            <!-- PENDIENTE (Felipe): captura del login (misma plantilla que en CETIS). -->
 
             <ul class="tecnologias" aria-label="Tecnologías de EstudioYA">
               <li data-capas="interfaz">Next.js</li>
@@ -269,6 +285,16 @@
         </article>
 
         <article class="proyecto" aria-labelledby="proyecto-avengers">
+          <div class="proyecto__cabecera">
+            <h3 id="proyecto-avengers">Avengers</h3>
+            <p class="proyecto__subtitulo">Aplicación web temática</p>
+            <p class="proyecto__meta">Proyecto académico en equipo. Rol: Tech Lead y Full Stack Developer</p>
+            <p>
+              Aplicación web temática de Avengers, con frontend, backend propio y una API externa
+              provista por la cátedra.
+            </p>
+          </div>
+
           <div class="diagrama" role="group" aria-label="Capas de Avengers">
             <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
               <span class="capa__nombre">Frontend</span>
@@ -288,17 +314,10 @@
                 <span>Proporcionada por la cátedra</span>
               </span>
             </button>
+            <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__info">
-            <h3 id="proyecto-avengers">Avengers</h3>
-            <p class="proyecto__subtitulo">Aplicación web temática</p>
-            <p class="proyecto__meta">Proyecto académico en equipo. Rol: Tech Lead y Full Stack Developer</p>
-            <p>
-              Aplicación web temática de Avengers, con frontend, backend propio y una API externa
-              provista por la cátedra.
-            </p>
-
+          <div class="proyecto__detalle">
             <h4 class="proyecto__titulito">Mi aporte</h4>
             <ul class="proyecto__lista">
               <li>Coordinación técnica del equipo como Tech Lead.</li>
@@ -313,7 +332,7 @@
               así que mi parte dependía de su avance.
             </p>
             <!-- PENDIENTE (Felipe): cómo ordené las llamadas a la API y cómo manejé la dependencia con el equipo. -->
-            <!-- PENDIENTE (Felipe): enlace al repositorio y capturas. -->
+            <!-- PENDIENTE (Felipe): enlace al repositorio y capturas (misma plantilla que en CETIS). -->
 
             <ul class="tecnologias" aria-label="Tecnologías de Avengers">
               <li data-capas="interfaz">Angular</li>

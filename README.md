@@ -50,6 +50,16 @@ Luego, abrir <http://localhost:8000>. El servidor se detiene con `Ctrl + C`.
 - Navegación con teclado y respeto por la preferencia de movimiento reducido.
 - Año del footer automático.
 
+## Capturas
+
+Las capturas van en `assets/images/proyectos/`. Cada proyecto tiene en `index.html` un comentario `PENDIENTE` con la plantilla (`.capturas` > `.captura`).
+
+- Usar solo datos ficticios: nunca datos reales de pacientes.
+- Formato WebP, de 1280 px de ancho y menos de 200 KB cada una.
+- Completar `width` y `height` con las medidas reales, para que la página no salte al cargar.
+- `alt` que describa lo que se ve, no "captura de pantalla".
+- Mantener `loading="lazy"` y `decoding="async"`.
+
 ## Pendiente para la entrega final
 
 - Publicar el sitio.
