@@ -60,4 +60,4 @@ Luego, abrir <http://localhost:8000>. El servidor se detiene con `Ctrl + C`.
 
 - Correo: [felipelamothe0206@gmail.com](mailto:felipelamothe0206@gmail.com)
 - GitHub: [felipelamothe](https://github.com/felipelamothe)
-- LinkedIn: [Felipe Lamothe](https://www.linkedin.com/in/felipe-lamothe-3b753735b/)
+- LinkedIn: [Felipe Lamothe](https://www.linkedin.com/in/felipelamothe/)
