@@ -62,13 +62,20 @@ enlacesMenu.forEach((enlace) => {
 });
 
 /* ---------- 3. Capas de los proyectos ----------
-   Al elegir una capa del diagrama se resaltan sus tecnologías.
-   Al elegirla de nuevo, se quita el resaltado. */
+   Al elegir una capa del diagrama:
+   - se resaltan sus tecnologías en la lista del proyecto, y
+   - se escriben debajo de las capas (.diagrama__resultado), para que en
+     celular el resultado se vea al lado de lo que se tocó.
+   Al elegirla de nuevo, se quita todo. */
 document.querySelector("#ayuda-capas").hidden = false;
+
+// Une una lista en castellano: ["A", "B", "C"] → "A, B y C".
+const unirLista = new Intl.ListFormat("es", { type: "conjunction" });
 
 document.querySelectorAll(".proyecto").forEach((proyecto) => {
   const capas = proyecto.querySelectorAll(".capa");
   const tecnologias = proyecto.querySelectorAll(".tecnologias li");
+  const resultado = proyecto.querySelector(".diagrama__resultado");
 
   capas.forEach((capa) => {
     capa.addEventListener("click", () => {
@@ -79,14 +86,34 @@ document.querySelectorAll(".proyecto").forEach((proyecto) => {
         otra.setAttribute("aria-pressed", String(otra.dataset.capa === elegida));
       });
 
+      const nombres = [];
       tecnologias.forEach((tecnologia) => {
         // data-capas puede tener más de un valor: "interfaz api".
         const susCapas = (tecnologia.dataset.capas ?? "").split(" ");
-        tecnologia.classList.toggle("resaltada", susCapas.includes(elegida));
+        const pertenece = susCapas.includes(elegida);
+        tecnologia.classList.toggle("resaltada", pertenece);
+        if (pertenece) nombres.push(tecnologia.textContent);
       });
+
+      mostrarResultado(resultado, elegida ? capa : null, nombres);
     });
   });
 });
+
+// Escribe "Capa: tecnología, tecnología y tecnología." o vacía el párrafo.
+// Se usa textContent (no innerHTML) para no interpretar HTML.
+function mostrarResultado(resultado, capa, nombres) {
+  resultado.replaceChildren();
+  if (!capa) return;
+
+  const titulo = document.createElement("strong");
+  titulo.textContent = `${capa.querySelector(".capa__nombre").textContent}: `;
+  resultado.append(titulo, `${unirLista.format(nombres)}.`);
+
+  // Si el resultado quedó fuera de la pantalla, se desplaza lo justo para mostrarlo.
+  // Con movimiento reducido, el CSS desactiva el desplazamiento suave.
+  resultado.scrollIntoView({ block: "nearest" });
+}
 
 /* ---------- 4. Año actual en el footer ---------- */
 document.querySelector("#anio").textContent = new Date().getFullYear();
