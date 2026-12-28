@@ -1,0 +1,92 @@
+"use strict";
+
+// Avisa al CSS que hay JavaScript disponible (activa el menú hamburguesa).
+document.documentElement.classList.add("js");
+
+/* ---------- 1. Menú para celulares ---------- */
+const botonMenu = document.querySelector("#menu-boton");
+const menu = document.querySelector("#menu");
+
+function cambiarMenu(abrir) {
+  menu.classList.toggle("abierto", abrir);
+  // Estos atributos informan el estado del menú a los lectores de pantalla.
+  botonMenu.setAttribute("aria-expanded", String(abrir));
+  botonMenu.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+}
+
+function menuEstaAbierto() {
+  return menu.classList.contains("abierto");
+}
+
+botonMenu.addEventListener("click", () => cambiarMenu(!menuEstaAbierto()));
+
+// Se cierra al elegir una sección o al tocar fuera del header.
+document.addEventListener("click", (evento) => {
+  const tocoEnlace = evento.target.closest("#menu a");
+  const tocoFuera = !evento.target.closest(".header");
+  if (tocoEnlace || tocoFuera) cambiarMenu(false);
+});
+
+// Se cierra con Escape y el foco vuelve al botón.
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && menuEstaAbierto()) {
+    cambiarMenu(false);
+    botonMenu.focus();
+  }
+});
+
+/* ---------- 2. Sección actual en el menú ----------
+   El desplazamiento suave se resuelve en CSS (scroll-behavior: smooth).
+   Acá se marca en el menú qué sección se está viendo. */
+const enlacesMenu = document.querySelectorAll("#menu a");
+
+const observador = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach((entrada) => {
+      const enlace = document.querySelector(`#menu a[href="#${entrada.target.id}"]`);
+
+      if (entrada.isIntersecting) {
+        enlace.setAttribute("aria-current", "true");
+      } else {
+        enlace.removeAttribute("aria-current");
+      }
+    });
+  },
+  // Reduce el área observada a una línea en el 40 % de la pantalla:
+  // así hay una sola sección activa por vez.
+  { rootMargin: "-40% 0px -60% 0px" }
+);
+
+enlacesMenu.forEach((enlace) => {
+  observador.observe(document.querySelector(enlace.getAttribute("href")));
+});
+
+/* ---------- 3. Capas de los proyectos ----------
+   Al elegir una capa del diagrama se resaltan sus tecnologías.
+   Al elegirla de nuevo, se quita el resaltado. */
+document.querySelector("#ayuda-capas").hidden = false;
+
+document.querySelectorAll(".proyecto").forEach((proyecto) => {
+  const capas = proyecto.querySelectorAll(".capa");
+  const tecnologias = proyecto.querySelectorAll(".tecnologias li");
+
+  capas.forEach((capa) => {
+    capa.addEventListener("click", () => {
+      const yaEstabaElegida = capa.getAttribute("aria-pressed") === "true";
+      const elegida = yaEstabaElegida ? null : capa.dataset.capa;
+
+      capas.forEach((otra) => {
+        otra.setAttribute("aria-pressed", String(otra.dataset.capa === elegida));
+      });
+
+      tecnologias.forEach((tecnologia) => {
+        // data-capas puede tener más de un valor: "interfaz api".
+        const susCapas = (tecnologia.dataset.capas ?? "").split(" ");
+        tecnologia.classList.toggle("resaltada", susCapas.includes(elegida));
+      });
+    });
+  });
+});
+
+/* ---------- 4. Año actual en el footer ---------- */
+document.querySelector("#anio").textContent = new Date().getFullYear();

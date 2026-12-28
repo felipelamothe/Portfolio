@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felipe Lamothe | Desarrollador Full Stack</title>
+  <meta name="description" content="Portfolio de Felipe Lamothe, estudiante de Programación en la UTN y becario Full Stack de Fundación Pescar + J.P. Morgan. Proyectos, tecnologías y contacto.">
+  <meta name="theme-color" content="#a8d4f2">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="header">
+    <div class="contenedor header__fila">
+      <a class="header__marca" href="#inicio">Felipe Lamothe</a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span class="menu-boton__linea"></span>
+        <span class="menu-boton__linea"></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Navegación principal">
+        <ul class="menu__lista">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor hero__grilla">
+        <div class="hero__texto">
+          <h1 id="titulo-inicio">Felipe Lamothe</h1>
+          <p class="hero__rol">Desarrollador Full Stack en formación</p>
+          <p class="hero__intro">
+            Estudio Programación en la UTN y soy becario de Fundación Pescar + J.P. Morgan.
+            Desarrollo proyectos web completos, de la interfaz a la base de datos,
+            y busco mi primera oportunidad laboral.
+          </p>
+          <div class="acciones">
+            <a class="boton boton--lleno" href="#proyectos">Ver proyectos</a>
+            <a class="boton" href="mailto:felipelamothe0206@gmail.com">Escribirme</a>
+          </div>
+        </div>
+
+        <figure class="capas">
+          <img src="assets/images/capas-full-stack.svg" width="380" height="600"
+               alt="Ilustración de tres capas conectadas: una interfaz web arriba, una API en el medio y una base de datos abajo.">
+          <figcaption class="capas__etiquetas">
+            <span class="capas__etiqueta"><strong>Interfaz</strong> React, Next.js, Angular</span>
+            <span class="capas__etiqueta"><strong>API</strong> Node.js, NestJS</span>
+            <span class="capas__etiqueta"><strong>Datos</strong> PostgreSQL, MySQL</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <div class="contenedor dos-columnas">
+        <h2 id="titulo-sobre-mi">Sobre mí</h2>
+        <div>
+          <p class="destacado">
+            Soy estudiante de la Tecnicatura Universitaria en Programación de la UTN y becario
+            de formación Full Stack de Fundación Pescar + J.P. Morgan.
+          </p>
+          <p class="sobre-mi__texto">
+            Tengo experiencia práctica en desarrollo de software mediante proyectos individuales
+            y colaborativos, trabajando tanto en frontend como en backend.
+          </p>
+
+          <h3 class="sobre-mi__subtitulo">Busco mi primera oportunidad como</h3>
+          <ul class="roles">
+            <li>Junior Full Stack Developer</li>
+            <li>Backend Developer</li>
+            <li>Frontend Developer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--pegada" id="formacion" aria-labelledby="titulo-formacion">
+      <div class="contenedor dos-columnas">
+        <h2 id="titulo-formacion">Formación académica</h2>
+        <ol class="estudios">
+          <li class="estudio">
+            <div>
+              <h3>Tecnicatura Universitaria en Programación</h3>
+              <p>Universidad Tecnológica Nacional (UTN)</p>
+            </div>
+            <p class="estudio__fecha"><time datetime="2025-08">Agosto 2025</time> – Actualidad</p>
+          </li>
+          <li class="estudio">
+            <div>
+              <h3>Beca de formación en Programación Full Stack</h3>
+              <p>Fundación Pescar + J.P. Morgan</p>
+            </div>
+            <p class="estudio__fecha"><time datetime="2026-11">Noviembre 2026</time> – Actualidad</p>
+          </li>
+          <li class="estudio">
+            <div>
+              <h3>Curso de Iniciación con Python</h3>
+              <p>Talento Tech</p>
+            </div>
+            <p class="estudio__fecha">
+              <time datetime="2026-04">Abril 2026</time> – <time datetime="2026-06">Junio 2026</time>
+              <span class="estudio__estado">Finalizado</span>
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="seccion seccion--suave" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <h2 id="titulo-proyectos">Proyectos destacados</h2>
+  
+          <p id="ayuda-capas" hidden>Elegí una capa del diagrama para ver con qué tecnologías está hecha.</p>
+        </div>
+
+        <article class="proyecto" aria-labelledby="proyecto-cetis">
+          <div class="diagrama" role="group" aria-label="Capas de CETIS">
+            <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
+              <span class="capa__nombre">Interfaces</span>
+              <span class="capa__partes">
+                <span>Web para pacientes</span>
+                <span>Panel de recepción</span>
+                <span>PWA para profesionales</span>
+              </span>
+            </button>
+            <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
+              <span class="capa__nombre">API REST</span>
+              <span class="capa__partes">
+                <span>Autenticación</span>
+                <span>Turnos y agendas</span>
+              </span>
+            </button>
+            <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
+              <span class="capa__nombre">Datos</span>
+              <span class="capa__partes">
+                <span>Pacientes, profesionales y turnos</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="proyecto__info">
+            <h3 id="proyecto-cetis">CETIS</h3>
+            <p class="proyecto__subtitulo">Centro Terapéutico de Intervención en Salud</p>
+            <p class="proyecto__meta">Proyecto individual. Rol: Full Stack Developer</p>
+            <p>
+              Sistema integral de gestión para un centro terapéutico, orientado a digitalizar y
+              centralizar sus operaciones mediante interfaces para pacientes, recepción y profesionales.
+            </p>
+            <ul class="proyecto__lista">
+              <li>Plataforma web para pacientes.</li>
+              <li>Panel de gestión para recepción.</li>
+              <li>Aplicación web progresiva (PWA) para profesionales.</li>
+              <li>Gestión de pacientes, profesionales y turnos.</li>
+              <li>Organización de agendas y disponibilidad.</li>
+              <li>API REST con autenticación y gestión de datos.</li>
+            </ul>
+            <ul class="tecnologias" aria-label="Tecnologías de CETIS">
+              <li data-capas="interfaz">Next.js</li>
+              <li data-capas="interfaz">React</li>
+              <li data-capas="interfaz api">TypeScript</li>
+              <li data-capas="interfaz">Tailwind CSS</li>
+              <li data-capas="api">NestJS</li>
+              <li data-capas="datos">PostgreSQL</li>
+              <li data-capas="datos">Prisma</li>
+              <li data-capas="api">Passport</li>
+              <li data-capas="api">JWT</li>
+              <li>Docker</li>
+            </ul>
+            <a class="boton" href="https://github.com/felipelamothe/Cetis" target="_blank" rel="noopener noreferrer">
+              Ver repositorio<span class="solo-lectores"> de CETIS en GitHub (se abre en otra pestaña)</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="proyecto" aria-labelledby="proyecto-estudioya">
+          <div class="diagrama" role="group" aria-label="Capas de EstudioYA">
+            <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
+              <span class="capa__nombre">Interfaz</span>
+              <span class="capa__partes">
+                <span>Rutas privadas</span>
+                <span>Preguntas frecuentes</span>
+                <span>Panel de administración</span>
+              </span>
+            </button>
+            <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
+              <span class="capa__nombre">API</span>
+              <span class="capa__partes">
+                <span>Sesiones y autenticación</span>
+                <span>Mercado Pago (sandbox)</span>
+              </span>
+            </button>
+            <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
+              <span class="capa__nombre">Datos</span>
+              <span class="capa__partes">
+                <span>Base de datos relacional</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="proyecto__info">
+            <h3 id="proyecto-estudioya">EstudioYA <span class="estado">MVP en desarrollo</span></h3>
+            <p class="proyecto__subtitulo">Plataforma de clases particulares</p>
+            <p class="proyecto__meta">Proyecto colaborativo, equipo de tres personas. Rol: Full Stack Developer</p>
+            <p>
+              Plataforma de clases particulares orientada a conectar estudiantes y profesores
+              para buscar, publicar y contratar clases.
+            </p>
+            <ul class="proyecto__lista">
+              <li>Registro, inicio y cierre de sesión.</li>
+              <li>Rutas privadas.</li>
+              <li>Gestión de sesiones y autenticación.</li>
+              <li>Módulo de preguntas frecuentes.</li>
+              <li>Formulario de contacto.</li>
+              <li>Panel de administración.</li>
+              <li>Investigación e integración de pagos con Mercado Pago en entorno sandbox.</li>
+            </ul>
+            <ul class="tecnologias" aria-label="Tecnologías de EstudioYA">
+              <li data-capas="api">Node.js</li>
+              <li data-capas="interfaz api">TypeScript</li>
+              <li data-capas="api">NestJS</li>
+              <li data-capas="interfaz">Next.js</li>
+              <li data-capas="interfaz">React</li>
+              <li data-capas="interfaz">Tailwind CSS</li>
+              <li data-capas="interfaz">TanStack Query</li>
+              <li data-capas="datos">PostgreSQL</li>
+              <li data-capas="datos">Prisma</li>
+              <li data-capas="api">RabbitMQ</li>
+              <li>Docker</li>
+            </ul>
+            <a class="boton" href="https://github.com/Isidrofer/EstudioYA" target="_blank" rel="noopener noreferrer">
+              Ver repositorio<span class="solo-lectores"> de EstudioYA en GitHub (se abre en otra pestaña)</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="proyecto" aria-labelledby="proyecto-avengers">
+          <div class="diagrama" role="group" aria-label="Capas de Avengers">
+            <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
+              <span class="capa__nombre">Frontend</span>
+              <span class="capa__partes">
+                <span>Aplicación web</span>
+              </span>
+            </button>
+            <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
+              <span class="capa__nombre">Backend</span>
+              <span class="capa__partes">
+                <span>Comunicación con la API externa</span>
+              </span>
+            </button>
+            <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
+              <span class="capa__nombre">API externa</span>
+              <span class="capa__partes">
+                <span>Proporcionada por la cátedra</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="proyecto__info">
+            <h3 id="proyecto-avengers">Avengers</h3>
+            <p class="proyecto__subtitulo">Aplicación web temática</p>
+            <p class="proyecto__meta">Proyecto académico colaborativo. Rol: Tech Lead y Full Stack Developer</p>
+            <p>
+              Aplicación web temática de Avengers, con una arquitectura separada en frontend,
+              backend y una API externa proporcionada por la cátedra.
+            </p>
+            <ul class="proyecto__lista">
+              <li>Coordinación técnica del equipo.</li>
+              <li>Desarrollo de la funcionalidad de configuración del equipo.</li>
+              <li>Desarrollo de la batalla final.</li>
+              <li>Integración y comunicación entre frontend, backend y API externa.</li>
+            </ul>
+            <ul class="tecnologias" aria-label="Tecnologías de Avengers">
+              <li data-capas="interfaz">Angular</li>
+              <li data-capas="api">NestJS</li>
+              <li data-capas="datos">Avengers Game API</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="tecnologias" aria-labelledby="titulo-tecnologias">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <h2 id="titulo-tecnologias">Tecnologías y herramientas</h2>
+        </div>
+
+        <div class="stack">
+          <section class="grupo grupo--lenguajes">
+            <h3>Lenguajes</h3>
+            <ul><li>JavaScript</li><li>TypeScript</li><li>C#</li><li>C++</li><li>Python</li></ul>
+          </section>
+          <section class="grupo grupo--frontend">
+            <h3>Frontend</h3>
+            <ul><li>HTML</li><li>CSS</li><li>Angular</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul>
+          </section>
+          <section class="grupo grupo--backend">
+            <h3>Backend</h3>
+            <ul><li>Node.js</li><li>NestJS</li><li>REST API</li></ul>
+          </section>
+          <section class="grupo grupo--datos">
+            <h3>Bases de datos</h3>
+            <ul><li>PostgreSQL</li><li>MySQL</li><li>NoSQL</li></ul>
+          </section>
+          <section class="grupo grupo--herramientas">
+            <h3>Herramientas</h3>
+            <ul><li>Git</li><li>GitHub</li><li>Docker</li><li>Prisma ORM</li><li>TanStack Query</li><li>RabbitMQ</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor dos-columnas">
+        <div>
+          <h2 id="titulo-contacto">Contacto</h2>
+          <p class="contacto__texto">
+            Si tenés una búsqueda junior o querés conversar sobre alguno de mis proyectos, escribime.
+          </p>
+        </div>
+        <ul class="contacto__lista">
+          <li>
+            <a href="mailto:felipelamothe0206@gmail.com">
+              <span class="contacto__canal">Correo</span>
+              <span class="contacto__valor">felipelamothe0206<wbr>@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/felipelamothe" target="_blank" rel="noopener noreferrer">
+              <span class="contacto__canal">GitHub</span>
+              <span class="contacto__valor">felipelamothe</span>
+              <span class="solo-lectores">(se abre en otra pestaña)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/felipe-lamothe-3b753735b/" target="_blank" rel="noopener noreferrer">
+              <span class="contacto__canal">LinkedIn</span>
+              <span class="contacto__valor">Felipe Lamothe</span>
+              <span class="solo-lectores">(se abre en otra pestaña)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer__fila">
+      <p>© <span id="anio">2026</span> Felipe Lamothe</p>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+
+</body>
+</html>
