@@ -2,81 +2,68 @@
 
 Portfolio personal de **Felipe Lamothe**, estudiante de la Tecnicatura Universitaria en Programación (UTN) y becario de formación Full Stack de Fundación Pescar + J.P. Morgan.
 
-Presenta mi perfil, mi formación, una primera selección de proyectos, las tecnologías con las que trabajo y mis datos de contacto. Forma parte del desafío de cierre del Módulo 4.
+Está en español (`/`) y en inglés (`/en`), en modo claro y oscuro. Es un sitio estático: no tiene backend ni base de datos.
 
-**Estado actual:** Preentrega en desarrollo.
+## Tecnologías
 
-## Tecnologías utilizadas
+- Next.js (App Router, exportación estática), React y TypeScript
+- Tailwind CSS
+- Tipografía [Archivo](https://fonts.google.com/specimen/Archivo), incluida en el proyecto con su licencia (SIL Open Font License)
 
-- HTML5 semántico
-- CSS3 (variables, Grid, Flexbox y media queries)
-- JavaScript puro
+## Cómo ejecutarlo
 
-No usa frameworks ni dependencias externas. La tipografía, [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), está incluida en el proyecto con su licencia (SIL Open Font License).
-
-## Estructura de carpetas
-
-```text
-Portfolio/
-├── index.html                    Contenido y estructura
-├── styles.css                    Diseño y adaptación a cada pantalla
-├── app.js                        Interacciones
-├── README.md
-└── assets/
-    ├── fonts/
-    │   ├── schibsted-grotesk.woff2
-    │   └── LICENSE.txt
-    └── images/
-        ├── capas-full-stack.svg  Ilustración del inicio
-        └── favicon.svg           Ícono de la pestaña
-```
-
-## Cómo ejecutarlo localmente
-
-No requiere instalación. Se puede abrir `index.html` directamente en el navegador o usar un servidor local, desde la carpeta del proyecto:
+Requiere Node.js 20.9 o superior y [pnpm](https://pnpm.io/es/).
 
 ```bash
-python3 -m http.server 8000
+pnpm install
+pnpm dev      # desarrollo, en http://localhost:3000
+pnpm lint     # revisa el código
+pnpm build    # genera el sitio en out/
 ```
 
-Luego, abrir <http://localhost:8000>. El servidor se detiene con `Ctrl + C`.
+Para ver el resultado final: `python3 -m http.server 8000 -d out` y abrir <http://localhost:8000>.
 
-## Funcionalidades
+## Estructura
 
-- Diseño adaptable a computadoras, tablets y celulares.
-- Menú hamburguesa en pantallas chicas.
-- Desplazamiento suave e indicador de la sección actual.
-- Modo oscuro: sigue la preferencia del sistema, se cambia con un botón y recuerda la elección.
-- Detalle de cada proyecto desplegable con `<details>`, que funciona sin JavaScript.
-- Botón para copiar el correo, con confirmación visible y para lectores de pantalla.
-- Metadatos Open Graph para compartir el sitio en LinkedIn.
-- Diagramas de proyectos interactivos: al elegir una capa se resaltan sus tecnologías.
-- Navegación con teclado y respeto por la preferencia de movimiento reducido.
-- Año del footer automático.
+```text
+app/
+├── (es)/                Página en español: /
+├── en/                  Página en inglés: /en
+├── Documento.tsx        <html> compartido: idioma, tipografía y tema
+├── globals.css          Colores, escala de letras y estilos propios
+├── global-not-found.tsx Página 404, en los dos idiomas
+└── fuentes/
+componentes/             Una pieza por sección, más los controles
+textos/
+├── es.ts                Textos en español (referencia)
+├── en.ts                Textos en inglés
+└── index.ts             Tipo que obliga a que coincidan
+datos.ts                 Enlaces, tecnologías, fechas y capturas
+metadatos.ts             Título, descripción y Open Graph por idioma
+public/                  Imágenes para compartir
+```
 
-## Modo oscuro
+## Decisiones
 
-- Los colores están al principio de `styles.css`. `light-dark(claro, oscuro)` elige uno según `color-scheme`, sin repetir reglas para cada tema. Requiere un navegador de mayo de 2024 o posterior.
-- Sin elección guardada, manda la preferencia del sistema.
-- El botón guarda la elección en `localStorage`. Un script corto en el `<head>` la aplica antes de que se dibuje la página, para que no parpadee.
+- **Idea visual.** El sitio distingue lo que se ve de una aplicación de lo que la hace funcionar. El nombre del inicio se corta para mostrar las tecnologías que tiene adentro, y el bordó siempre marca lo que está "por dentro".
+- **Lleno y contorno.** Las letras llenas son lo que curso o uso ahora; las de contorno, lo terminado o visto en clase.
+- **Idiomas.** Cada idioma tiene su propio `<html>`, con el atributo `lang` correcto. El tipo `Textos` sale de `es.ts`: si en `en.ts` falta una clave o un elemento de una lista, el build falla.
+- **Tema.** Los colores usan `light-dark()` de CSS, que sigue al sistema aun sin JavaScript. El botón guarda la elección, y un script corto en el `<head>` la aplica antes de dibujar la página para que no parpadee. Requiere un navegador de mayo de 2024 o posterior.
+- **JavaScript en el navegador.** Solo lo usan los controles: cabecera, tema, corte del nombre y copiar correo. El resto se genera como HTML.
+- **Sin librería de animación.** Las pocas animaciones son CSS y se desactivan con `prefers-reduced-motion`.
 
-## Capturas
+## Cómo editarlo
 
-Las capturas van en `assets/images/proyectos/`. Cada proyecto tiene en `index.html` un comentario `PENDIENTE` con la plantilla (`.capturas` > `.captura`).
+- **Un texto:** cambiarlo en `textos/es.ts` y en `textos/en.ts`.
+- **Una captura:** guardar la imagen en `public/capturas/` y agregarla en `datos.ts`, con su descripción en los dos idiomas. Solo datos ficticios, nunca de pacientes reales.
+- **Los colores:** están al principio de `app/globals.css`.
 
-- Usar solo datos ficticios: nunca datos reales de pacientes.
-- Formato WebP, de 1280 px de ancho y menos de 200 KB cada una.
-- Completar `width` y `height` con las medidas reales, para que la página no salte al cargar.
-- `alt` que describa lo que se ve, no "captura de pantalla".
-- Mantener `loading="lazy"` y `decoding="async"`.
+## Pendiente
 
-## Pendiente para la entrega final
-
-- Publicar el sitio.
-- Completar `og:url` y `og:image` en `index.html` con la dirección final y una imagen de 1200 x 627 px.
-- Completar en `index.html` los comentarios `PENDIENTE` con el desafío y la decisión técnica de cada proyecto.
-- Agregar capturas reales de los proyectos.
-- Sumar el enlace al repositorio de Avengers cuando esté disponible.
+- Publicar el sitio y completar `URL_SITIO` en `datos.ts`. Eso activa la imagen para compartir, la URL canónica y los enlaces entre idiomas.
+- Capturas de los proyectos.
+- Enlace al repositorio de Avengers.
+- Completar los comentarios `PENDIENTE` de `textos/es.ts`: desafío y decisión técnica de CETIS, Mercado Pago en EstudioYA y llamadas a la API en Avengers.
 
 ## Contacto
 
