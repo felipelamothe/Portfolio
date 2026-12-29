@@ -25,7 +25,7 @@ export function Formacion({ t }: { t: Textos }) {
 
           return (
             <li key={estudio.clave} className="lg:col-span-2 lg:grid lg:grid-cols-subgrid lg:items-end">
-              <p className={`angosta text-[clamp(3.25rem,1rem+8vw,8.5rem)] leading-[0.95] font-black whitespace-nowrap ${terminado ? "contorno" : ""}`}>
+              <p className={`angosta text-[clamp(2.5rem,1.1rem+8vw,8.5rem)] leading-[0.95] font-black whitespace-nowrap ${terminado ? "contorno" : ""}`}>
                 {periodo}
               </p>
               <div className="mt-4 lg:mt-0 lg:pb-2">

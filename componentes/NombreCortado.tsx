@@ -37,7 +37,7 @@ export function NombreCortado({ t, trama }: { t: Textos["inicio"]; trama: string
         defaultValue={57}
         aria-label={t.control}
         onChange={moverCorte}
-        className="peer absolute inset-0 z-30 size-full cursor-ew-resize touch-pan-y opacity-0"
+        className="peer absolute inset-0 z-30 size-full cursor-ew-resize touch-pan-y touch-pinch-zoom opacity-0"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-(--corte) z-20 -ml-0.5 w-1 bg-texto peer-focus-visible:[&>span]:outline-4">
         <span className="absolute bottom-3 left-1/2 grid size-14 -translate-x-1/2 place-content-center rounded-full bg-texto text-fondo outline-offset-3 outline-acento">

@@ -2,7 +2,9 @@
 
 /* ---------- 1. Colores ----------
    light-dark(claro, oscuro) elige según color-scheme. Sin elección guardada manda
-   el sistema; el botón de tema cambia color-scheme desde BotonTema.tsx. */
+   el sistema; el botón de tema cambia color-scheme desde BotonTema.tsx.
+   Depende de "browserslist" en package.json: si se incluyen navegadores más viejos,
+   el build reescribe light-dark() y el botón deja de funcionar. */
 :root {
   color-scheme: light dark;
 
@@ -52,6 +54,7 @@
   /* El espacio de Archivo es angosto, sobre todo en negrita. Va en cada elemento
      porque un valor en em se hereda ya calculado. */
   * { word-spacing: 0.05em; }
+  h1, h2, h3, h4, strong, .font-bold, .font-bold span, .boton { word-spacing: 0.12em; }
 
   html {
     scroll-behavior: smooth;
@@ -144,8 +147,11 @@
 .nombre__letras span:last-child { font-size: 24vw; font-stretch: 78%; }
 
 @media (min-width: 48rem) {
-  .nombre__letras span:first-child { font-size: min(25.5vw, 47svh); font-stretch: 108%; }
-  .nombre__letras span:last-child { font-size: min(18.9vw, 35svh); font-stretch: 108%; }
+  /* Ocupa el ancho de la página, salvo que la pantalla sea baja: ahí se achica para que
+     también entren la cabecera y la presentación (15.5rem entre las dos). */
+  .nombre__letras { --letra: min(25.5vw, max(8rem, (100svh - 15.5rem) / 1.47)); }
+  .nombre__letras span:first-child { font-size: var(--letra); font-stretch: 108%; }
+  .nombre__letras span:last-child { font-size: calc(var(--letra) * 0.74); font-stretch: 108%; }
 }
 
 /* Las tecnologías se ven a través de las letras: la capa de arriba se multiplica
