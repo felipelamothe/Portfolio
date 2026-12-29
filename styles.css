@@ -337,11 +337,44 @@ a { color: inherit; }
 
 .proyecto + .proyecto { margin-top: var(--esp-4); }
 
-/* Orden en el HTML: cabecera, diagrama, detalle.
+/* Orden en el HTML: cabecera, diagrama, pie (tecnologías y repositorio) y detalle desplegable.
    En celular se apilan en ese orden: el nombre del proyecto aparece antes que el diagrama.
    En computadora el diagrama pasa a la izquierda (ver sección 11). */
 .proyecto__cabecera { padding: var(--esp-4) var(--esp-3) var(--esp-3); }
-.proyecto__detalle { padding: 0 var(--esp-3) var(--esp-4); }
+.proyecto__pie { padding: 0 var(--esp-3) var(--esp-3); }
+.proyecto__detalle { max-width: 48rem; padding: 0 var(--esp-3) var(--esp-3); }
+
+/* Detalle desplegable: <details> funciona con teclado y sin JavaScript. */
+.proyecto__mas { border-top: 1px solid var(--linea); }
+
+.proyecto__mas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: 0 var(--esp-3);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.proyecto__mas summary::-webkit-details-marker { display: none; }
+
+/* Hacia adentro: .proyecto recorta lo que sobresale */
+.proyecto__mas summary:focus-visible { outline-offset: -5px; }
+
+/* Flecha que apunta abajo (cerrado) o arriba (abierto) */
+.proyecto__mas summary::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--transicion);
+}
+
+.proyecto__mas[open] summary::after { transform: translateY(25%) rotate(225deg); }
 
 /* Diagrama: tres botones apilados, unidos por líneas punteadas.
    --conexion es el alto de la línea y, a la vez, la separación entre capas. */
@@ -474,7 +507,7 @@ a { color: inherit; }
   font-size: var(--texto-chico);
 }
 
-/* Subtítulos internos de cada proyecto: "Mi aporte", "En equipo", "Desafío" */
+/* Subtítulos dentro del detalle: "En equipo", "Desafío" */
 .proyecto__titulito {
   margin-top: var(--esp-3);
   margin-bottom: 0.375rem;
@@ -719,17 +752,21 @@ a { color: inherit; }
 
   .dos-columnas { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 
-  /* El diagrama ocupa la columna izquierda en las dos filas;
-     cabecera y detalle quedan a la derecha, uno debajo del otro. */
+  /* El diagrama ocupa la columna izquierda; cabecera y pie, la derecha.
+     El detalle va abajo a todo el ancho: al abrirse no estira el diagrama. */
   .proyecto {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "diagrama cabecera"
-      "diagrama detalle";
+      "diagrama pie"
+      "detalle detalle";
   }
   .proyecto__cabecera { grid-area: cabecera; padding: 3rem 3rem 0; }
-  .proyecto__detalle { grid-area: detalle; padding: 0 3rem 3rem; }
+  .proyecto__pie { grid-area: pie; padding: 0 3rem 3rem; }
+  .proyecto__mas { grid-area: detalle; }
+  .proyecto__mas summary { padding-inline: var(--esp-4); }
+  .proyecto__detalle { padding: 0 var(--esp-4) var(--esp-4); }
   .diagrama { --conexion: 2rem; grid-area: diagrama; padding: var(--esp-4); }
   .capa { flex: 1; max-height: 10rem; } /* aprovecha el alto de la tarjeta */
   .capturas { grid-template-columns: repeat(2, minmax(0, 1fr)); }

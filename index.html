@@ -107,29 +107,7 @@
             <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__detalle">
-            <h4 class="proyecto__titulito">Mi aporte</h4>
-            <p>Hice el proyecto completo: estructura, frontend, backend y base de datos.</p>
-            <ul class="proyecto__lista">
-              <li>Tres interfaces: web para pacientes, panel de recepción y PWA para profesionales.</li>
-              <li>Turnos, agendas y disponibilidad de cada profesional.</li>
-              <li>API REST con NestJS, autenticación con Passport y JWT, y contraseñas protegidas con Argon2.</li>
-              <li>Monorepo con pnpm workspaces y Turborepo.</li>
-            </ul>
-            <!-- PENDIENTE (Felipe): agregar "Desafío" (problema difícil y cómo lo resolví)
-                 y "Decisión técnica" (qué elegí y por qué), con la misma estructura que Avengers. -->
-            <!-- PENDIENTE (Felipe): capturas de la web de pacientes, del panel y de la PWA, con datos ficticios.
-                 Plantilla (ver "Capturas" en el README). Va acá, antes de las tecnologías:
-            <div class="capturas">
-              <figure class="captura">
-                <img src="assets/images/proyectos/cetis-recepcion.webp" width="1280" height="800"
-                     loading="lazy" decoding="async"
-                     alt="Panel de recepción de CETIS con la agenda del día de un profesional.">
-                <figcaption>Panel de recepción</figcaption>
-              </figure>
-            </div>
-            -->
-
+          <div class="proyecto__pie">
             <ul class="tecnologias" aria-label="Tecnologías de CETIS">
               <li data-capas="interfaz">Next.js</li>
               <li data-capas="interfaz">React</li>
@@ -149,6 +127,32 @@
               Ver repositorio<span class="solo-lectores"> de CETIS en GitHub (se abre en otra pestaña)</span>
             </a>
           </div>
+
+          <details class="proyecto__mas">
+            <summary>Qué hice en CETIS</summary>
+            <div class="proyecto__detalle">
+              <p>Hice el proyecto completo: estructura, frontend, backend y base de datos.</p>
+              <ul class="proyecto__lista">
+                <li>Tres interfaces: web para pacientes, panel de recepción y PWA para profesionales.</li>
+                <li>Turnos, agendas y disponibilidad de cada profesional.</li>
+                <li>API REST con NestJS, autenticación con Passport y JWT, y contraseñas protegidas con Argon2.</li>
+                <li>Monorepo con pnpm workspaces y Turborepo.</li>
+              </ul>
+              <!-- PENDIENTE (Felipe): agregar "Desafío" (problema difícil y cómo lo resolví)
+                   y "Decisión técnica" (qué elegí y por qué), con la misma estructura que Avengers. -->
+              <!-- PENDIENTE (Felipe): capturas de la web de pacientes, del panel y de la PWA, con datos ficticios.
+                   Plantilla (ver "Capturas" en el README). Va acá, al final del detalle:
+              <div class="capturas">
+                <figure class="captura">
+                  <img src="assets/images/proyectos/cetis-recepcion.webp" width="1280" height="800"
+                       loading="lazy" decoding="async"
+                       alt="Panel de recepción de CETIS con la agenda del día de un profesional.">
+                  <figcaption>Panel de recepción</figcaption>
+                </figure>
+              </div>
+              -->
+            </div>
+          </details>
         </article>
 
         <article class="proyecto" aria-labelledby="proyecto-estudioya">
@@ -186,29 +190,7 @@
             <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__detalle">
-            <h4 class="proyecto__titulito">Mi aporte</h4>
-            <ul class="proyecto__lista">
-              <li>Registro, login y logout con rutas privadas.</li>
-              <li>Cliente de la API que renueva la sesión automáticamente, con TanStack Query y un hook de sesión.</li>
-              <li>Módulo de soporte en el backend: preguntas frecuentes, formulario de contacto y su gestión desde el panel de administración.</li>
-              <li>Investigación de pagos con Mercado Pago, prueba en sandbox y un ADR que documenta la decisión.</li>
-            </ul>
-
-            <h4 class="proyecto__titulito">En equipo</h4>
-            <p>
-              Los tres trabajamos en frontend y backend, sin dividirnos por áreas. Usamos ramas por
-              funcionalidad, pull requests con revisión y CI.
-            </p>
-
-            <h4 class="proyecto__titulito">Desafío</h4>
-            <p>
-              Mercado Pago fue lo que más nos costó implementar. Lo probamos en sandbox y dejamos la
-              investigación documentada; los pagos de reservas y suscripciones quedaron en el roadmap.
-            </p>
-            <!-- PENDIENTE (Felipe): contar qué fallaba con Mercado Pago y cómo lo destrabamos. -->
-            <!-- PENDIENTE (Felipe): captura del login (misma plantilla que en CETIS). -->
-
+          <div class="proyecto__pie">
             <ul class="tecnologias" aria-label="Tecnologías de EstudioYA">
               <li data-capas="interfaz">Next.js</li>
               <li data-capas="interfaz">React</li>
@@ -226,6 +208,32 @@
               Ver repositorio<span class="solo-lectores"> de EstudioYA en GitHub (se abre en otra pestaña)</span>
             </a>
           </div>
+
+          <details class="proyecto__mas">
+            <summary>Qué hice en EstudioYA</summary>
+            <div class="proyecto__detalle">
+              <ul class="proyecto__lista">
+                <li>Registro, login y logout con rutas privadas.</li>
+                <li>Cliente de la API que renueva la sesión automáticamente, con TanStack Query y un hook de sesión.</li>
+                <li>Módulo de soporte en el backend: preguntas frecuentes, formulario de contacto y su gestión desde el panel de administración.</li>
+                <li>Investigación de pagos con Mercado Pago, prueba en sandbox y un ADR que documenta la decisión.</li>
+              </ul>
+
+              <h4 class="proyecto__titulito">En equipo</h4>
+              <p>
+                Los tres trabajamos en frontend y backend, sin dividirnos por áreas. Usamos ramas por
+                funcionalidad, pull requests con revisión y CI.
+              </p>
+
+              <h4 class="proyecto__titulito">Desafío</h4>
+              <p>
+                Mercado Pago fue lo que más nos costó implementar. Lo probamos en sandbox y dejamos la
+                investigación documentada; los pagos de reservas y suscripciones quedaron en el roadmap.
+              </p>
+              <!-- PENDIENTE (Felipe): contar qué fallaba con Mercado Pago y cómo lo destrabamos. -->
+              <!-- PENDIENTE (Felipe): captura del login (misma plantilla que en CETIS). -->
+            </div>
+          </details>
         </article>
 
         <article class="proyecto" aria-labelledby="proyecto-avengers">
@@ -261,29 +269,33 @@
             <p class="diagrama__resultado" aria-live="polite"></p>
           </div>
 
-          <div class="proyecto__detalle">
-            <h4 class="proyecto__titulito">Mi aporte</h4>
-            <ul class="proyecto__lista">
-              <li>Coordinación técnica del equipo como Tech Lead.</li>
-              <li>Configuración del equipo y batalla final, en el frontend (Angular) y en el backend (NestJS).</li>
-              <li>Integración entre el frontend, el backend y la API externa.</li>
-            </ul>
-
-            <h4 class="proyecto__titulito">Desafío</h4>
-            <p>
-              Configurar el equipo requería muchas llamadas a la API, y al principio me costaba seguir
-              el recorrido de los datos. La batalla final usaba funciones que hacían mis compañeros,
-              así que mi parte dependía de su avance.
-            </p>
-            <!-- PENDIENTE (Felipe): cómo ordené las llamadas a la API y cómo manejé la dependencia con el equipo. -->
-            <!-- PENDIENTE (Felipe): enlace al repositorio y capturas (misma plantilla que en CETIS). -->
-
+          <div class="proyecto__pie">
             <ul class="tecnologias" aria-label="Tecnologías de Avengers">
               <li data-capas="interfaz">Angular</li>
               <li data-capas="api">NestJS</li>
               <li data-capas="datos">Avengers Game API</li>
             </ul>
           </div>
+
+          <details class="proyecto__mas">
+            <summary>Qué hice en Avengers</summary>
+            <div class="proyecto__detalle">
+              <ul class="proyecto__lista">
+                <li>Coordinación técnica del equipo como Tech Lead.</li>
+                <li>Configuración del equipo y batalla final, en el frontend (Angular) y en el backend (NestJS).</li>
+                <li>Integración entre el frontend, el backend y la API externa.</li>
+              </ul>
+
+              <h4 class="proyecto__titulito">Desafío</h4>
+              <p>
+                Configurar el equipo requería muchas llamadas a la API, y al principio me costaba seguir
+                el recorrido de los datos. La batalla final usaba funciones que hacían mis compañeros,
+                así que mi parte dependía de su avance.
+              </p>
+              <!-- PENDIENTE (Felipe): cómo ordené las llamadas a la API y cómo manejé la dependencia con el equipo. -->
+              <!-- PENDIENTE (Felipe): enlace al repositorio y capturas (misma plantilla que en CETIS). -->
+            </div>
+          </details>
         </article>
       </div>
     </section>
