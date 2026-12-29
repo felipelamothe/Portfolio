@@ -155,148 +155,149 @@
           </details>
         </article>
 
-        <article class="proyecto" aria-labelledby="proyecto-estudioya">
-          <div class="proyecto__cabecera">
-            <h3 id="proyecto-estudioya">EstudioYA <span class="estado">MVP en desarrollo</span></h3>
-            <p class="proyecto__subtitulo">Plataforma de clases particulares</p>
-            <p class="proyecto__meta">Proyecto en equipo de tres personas. Rol: Full Stack Developer</p>
-            <p>
-              Conecta estudiantes y profesores para buscar, publicar y contratar clases particulares.
-            </p>
-          </div>
-
-          <div class="diagrama" role="group" aria-label="Capas de EstudioYA">
-            <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
-              <span class="capa__nombre">Interfaz</span>
-              <span class="capa__partes">
-                <span>Rutas privadas</span>
-                <span>Preguntas frecuentes</span>
-                <span>Panel de administración</span>
-              </span>
-            </button>
-            <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
-              <span class="capa__nombre">API</span>
-              <span class="capa__partes">
-                <span>Sesiones y autenticación</span>
-                <span>Mercado Pago (sandbox)</span>
-              </span>
-            </button>
-            <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
-              <span class="capa__nombre">Datos</span>
-              <span class="capa__partes">
-                <span>Base de datos relacional</span>
-              </span>
-            </button>
-            <p class="diagrama__resultado" aria-live="polite"></p>
-          </div>
-
-          <div class="proyecto__pie">
-            <ul class="tecnologias" aria-label="Tecnologías de EstudioYA">
-              <li data-capas="interfaz">Next.js</li>
-              <li data-capas="interfaz">React</li>
-              <li data-capas="interfaz api">TypeScript</li>
-              <li data-capas="interfaz">Tailwind CSS</li>
-              <li data-capas="interfaz">TanStack Query</li>
-              <li data-capas="api">Node.js</li>
-              <li data-capas="api">NestJS</li>
-              <li data-capas="api">RabbitMQ</li>
-              <li data-capas="datos">PostgreSQL</li>
-              <li data-capas="datos">Prisma</li>
-              <li>Docker</li>
-            </ul>
-            <a class="boton" href="https://github.com/Isidrofer/EstudioYA" target="_blank" rel="noopener noreferrer">
-              Ver repositorio<span class="solo-lectores"> de EstudioYA en GitHub (se abre en otra pestaña)</span>
-            </a>
-          </div>
-
-          <details class="proyecto__mas">
-            <summary>Qué hice en EstudioYA</summary>
-            <div class="proyecto__detalle">
-              <ul class="proyecto__lista">
-                <li>Registro, login y logout con rutas privadas.</li>
-                <li>Cliente de la API que renueva la sesión automáticamente, con TanStack Query y un hook de sesión.</li>
-                <li>Módulo de soporte en el backend: preguntas frecuentes, formulario de contacto y su gestión desde el panel de administración.</li>
-                <li>Investigación de pagos con Mercado Pago, prueba en sandbox y un ADR que documenta la decisión.</li>
-              </ul>
-
-              <h4 class="proyecto__titulito">En equipo</h4>
+        <div class="proyectos-par">
+          <article class="proyecto" aria-labelledby="proyecto-estudioya">
+            <div class="proyecto__cabecera">
+              <h3 id="proyecto-estudioya">EstudioYA <span class="estado">MVP en desarrollo</span></h3>
+              <p class="proyecto__subtitulo">Plataforma de clases particulares</p>
+              <p class="proyecto__meta">Proyecto en equipo de tres personas. Rol: Full Stack Developer</p>
               <p>
-                Los tres trabajamos en frontend y backend, sin dividirnos por áreas. Usamos ramas por
-                funcionalidad, pull requests con revisión y CI.
+                Conecta estudiantes y profesores para buscar, publicar y contratar clases particulares.
               </p>
-
-              <h4 class="proyecto__titulito">Desafío</h4>
-              <p>
-                Mercado Pago fue lo que más nos costó implementar. Lo probamos en sandbox y dejamos la
-                investigación documentada; los pagos de reservas y suscripciones quedaron en el roadmap.
-              </p>
-              <!-- PENDIENTE (Felipe): contar qué fallaba con Mercado Pago y cómo lo destrabamos. -->
-              <!-- PENDIENTE (Felipe): captura del login (misma plantilla que en CETIS). -->
             </div>
-          </details>
-        </article>
 
-        <article class="proyecto" aria-labelledby="proyecto-avengers">
-          <div class="proyecto__cabecera">
-            <h3 id="proyecto-avengers">Avengers</h3>
-            <p class="proyecto__subtitulo">Aplicación web temática</p>
-            <p class="proyecto__meta">Proyecto académico en equipo. Rol: Tech Lead y Full Stack Developer</p>
-            <p>
-              Aplicación web temática de Avengers, con frontend, backend propio y una API externa
-              provista por la cátedra.
-            </p>
-          </div>
-
-          <div class="diagrama" role="group" aria-label="Capas de Avengers">
-            <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
-              <span class="capa__nombre">Frontend</span>
-              <span class="capa__partes">
-                <span>Aplicación web</span>
-              </span>
-            </button>
-            <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
-              <span class="capa__nombre">Backend</span>
-              <span class="capa__partes">
-                <span>Comunicación con la API externa</span>
-              </span>
-            </button>
-            <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
-              <span class="capa__nombre">API externa</span>
-              <span class="capa__partes">
-                <span>Proporcionada por la cátedra</span>
-              </span>
-            </button>
-            <p class="diagrama__resultado" aria-live="polite"></p>
-          </div>
-
-          <div class="proyecto__pie">
-            <ul class="tecnologias" aria-label="Tecnologías de Avengers">
-              <li data-capas="interfaz">Angular</li>
-              <li data-capas="api">NestJS</li>
-              <li data-capas="datos">Avengers Game API</li>
-            </ul>
-          </div>
-
-          <details class="proyecto__mas">
-            <summary>Qué hice en Avengers</summary>
-            <div class="proyecto__detalle">
-              <ul class="proyecto__lista">
-                <li>Coordinación técnica del equipo como Tech Lead.</li>
-                <li>Configuración del equipo y batalla final, en el frontend (Angular) y en el backend (NestJS).</li>
-                <li>Integración entre el frontend, el backend y la API externa.</li>
-              </ul>
-
-              <h4 class="proyecto__titulito">Desafío</h4>
-              <p>
-                Configurar el equipo requería muchas llamadas a la API, y al principio me costaba seguir
-                el recorrido de los datos. La batalla final usaba funciones que hacían mis compañeros,
-                así que mi parte dependía de su avance.
-              </p>
-              <!-- PENDIENTE (Felipe): cómo ordené las llamadas a la API y cómo manejé la dependencia con el equipo. -->
-              <!-- PENDIENTE (Felipe): enlace al repositorio y capturas (misma plantilla que en CETIS). -->
+            <div class="diagrama" role="group" aria-label="Capas de EstudioYA">
+              <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
+                <span class="capa__nombre">Interfaz</span>
+                <span class="capa__partes">
+                  <span>Rutas privadas</span>
+                  <span>Preguntas frecuentes</span>
+                  <span>Panel de administración</span>
+                </span>
+              </button>
+              <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
+                <span class="capa__nombre">API</span>
+                <span class="capa__partes">
+                  <span>Sesiones y autenticación</span>
+                  <span>Mercado Pago (sandbox)</span>
+                </span>
+              </button>
+              <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
+                <span class="capa__nombre">Datos</span>
+                <span class="capa__partes">
+                  <span>Base de datos relacional</span>
+                </span>
+              </button>
+              <p class="diagrama__resultado" aria-live="polite"></p>
             </div>
-          </details>
-        </article>
+
+            <div class="proyecto__pie">
+              <ul class="tecnologias" aria-label="Tecnologías de EstudioYA">
+                <li data-capas="interfaz">Next.js</li>
+                <li data-capas="interfaz">React</li>
+                <li data-capas="interfaz api">TypeScript</li>
+                <li data-capas="interfaz">Tailwind CSS</li>
+                <li data-capas="interfaz">TanStack Query</li>
+                <li data-capas="api">Node.js</li>
+                <li data-capas="api">NestJS</li>
+                <li data-capas="api">RabbitMQ</li>
+                <li data-capas="datos">PostgreSQL</li>
+                <li data-capas="datos">Prisma</li>
+                <li>Docker</li>
+              </ul>
+              <a class="boton" href="https://github.com/Isidrofer/EstudioYA" target="_blank" rel="noopener noreferrer">
+                Ver repositorio<span class="solo-lectores"> de EstudioYA en GitHub (se abre en otra pestaña)</span>
+              </a>
+            </div>
+
+            <details class="proyecto__mas">
+              <summary>Qué hice en EstudioYA</summary>
+              <div class="proyecto__detalle">
+                <ul class="proyecto__lista">
+                  <li>Registro, login y logout con rutas privadas.</li>
+                  <li>Cliente de la API que renueva la sesión automáticamente, con TanStack Query y un hook de sesión.</li>
+                  <li>Módulo de soporte en el backend: preguntas frecuentes, formulario de contacto y su gestión desde el panel de administración.</li>
+                  <li>Investigación de pagos con Mercado Pago, prueba en sandbox y un ADR que documenta la decisión.</li>
+                </ul>
+
+                <h4 class="proyecto__titulito">En equipo</h4>
+                <p>
+                  Los tres trabajamos en frontend y backend, sin dividirnos por áreas. Usamos ramas por
+                  funcionalidad, pull requests con revisión y CI.
+                </p>
+
+                <h4 class="proyecto__titulito">Desafío</h4>
+                <p>
+                  Mercado Pago fue lo que más nos costó implementar. Lo probamos en sandbox y dejamos la
+                  investigación documentada; los pagos de reservas y suscripciones quedaron en el roadmap.
+                </p>
+                <!-- PENDIENTE (Felipe): contar qué fallaba con Mercado Pago y cómo lo destrabamos. -->
+                <!-- PENDIENTE (Felipe): captura del login (misma plantilla que en CETIS). -->
+              </div>
+            </details>
+          </article>
+
+          <article class="proyecto" aria-labelledby="proyecto-avengers">
+            <div class="proyecto__cabecera">
+              <h3 id="proyecto-avengers">Avengers</h3>
+              <p class="proyecto__subtitulo">Aplicación web temática</p>
+              <p class="proyecto__meta">Proyecto académico en equipo. Rol: Tech Lead y Full Stack Developer</p>
+              <p>
+                Tiene frontend, backend propio y una API externa provista por la cátedra.
+              </p>
+            </div>
+
+            <div class="diagrama" role="group" aria-label="Capas de Avengers">
+              <button class="capa capa--interfaz" type="button" data-capa="interfaz" aria-pressed="false">
+                <span class="capa__nombre">Frontend</span>
+                <span class="capa__partes">
+                  <span>Aplicación web</span>
+                </span>
+              </button>
+              <button class="capa capa--api" type="button" data-capa="api" aria-pressed="false">
+                <span class="capa__nombre">Backend</span>
+                <span class="capa__partes">
+                  <span>Comunicación con la API externa</span>
+                </span>
+              </button>
+              <button class="capa capa--datos" type="button" data-capa="datos" aria-pressed="false">
+                <span class="capa__nombre">API externa</span>
+                <span class="capa__partes">
+                  <span>Proporcionada por la cátedra</span>
+                </span>
+              </button>
+              <p class="diagrama__resultado" aria-live="polite"></p>
+            </div>
+
+            <div class="proyecto__pie">
+              <ul class="tecnologias" aria-label="Tecnologías de Avengers">
+                <li data-capas="interfaz">Angular</li>
+                <li data-capas="api">NestJS</li>
+                <li data-capas="datos">Avengers Game API</li>
+              </ul>
+            </div>
+
+            <details class="proyecto__mas">
+              <summary>Qué hice en Avengers</summary>
+              <div class="proyecto__detalle">
+                <ul class="proyecto__lista">
+                  <li>Coordinación técnica del equipo como Tech Lead.</li>
+                  <li>Configuración del equipo y batalla final, en el frontend (Angular) y en el backend (NestJS).</li>
+                  <li>Integración entre el frontend, el backend y la API externa.</li>
+                </ul>
+
+                <h4 class="proyecto__titulito">Desafío</h4>
+                <p>
+                  Configurar el equipo requería muchas llamadas a la API, y al principio me costaba seguir
+                  el recorrido de los datos. La batalla final usaba funciones que hacían mis compañeros,
+                  así que mi parte dependía de su avance.
+                </p>
+                <!-- PENDIENTE (Felipe): cómo ordené las llamadas a la API y cómo manejé la dependencia con el equipo. -->
+                <!-- PENDIENTE (Felipe): enlace al repositorio y capturas (misma plantilla que en CETIS). -->
+              </div>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
 

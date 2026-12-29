@@ -335,11 +335,18 @@ a { color: inherit; }
   background: var(--blanco);
 }
 
-.proyecto + .proyecto { margin-top: var(--esp-4); }
+/* Los otros dos proyectos: uno al lado del otro desde tablet */
+.proyectos-par {
+  display: grid;
+  gap: var(--esp-3);
+  align-items: start; /* al abrir un detalle, la otra tarjeta no se estira */
+  margin-top: var(--esp-3);
+}
 
 /* Orden en el HTML: cabecera, diagrama, pie (tecnologías y repositorio) y detalle desplegable.
    En celular se apilan en ese orden: el nombre del proyecto aparece antes que el diagrama.
-   En computadora el diagrama pasa a la izquierda (ver sección 11). */
+   Desde tablet, en las tarjetas chicas el diagrama va arriba; en computadora,
+   el de CETIS pasa a la izquierda (ver sección 11). */
 .proyecto__cabecera { padding: var(--esp-4) var(--esp-3) var(--esp-3); }
 .proyecto__pie { padding: 0 var(--esp-3) var(--esp-3); }
 .proyecto__detalle { max-width: 48rem; padding: 0 var(--esp-3) var(--esp-3); }
@@ -483,7 +490,7 @@ a { color: inherit; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 0.625rem;
   font-size: var(--titulo-3);
 }
 
@@ -730,7 +737,11 @@ a { color: inherit; }
 
   /* Para acortar la página en celular */
   .capas { width: min(100%, 20rem); }
-  .proyecto:not(.proyecto--principal) .capa__partes { display: none; }
+}
+
+/* En celular y tablet, los diagramas chicos muestran solo el nombre de cada capa */
+@media (max-width: 63.99rem) {
+  .proyectos-par .capa__partes { display: none; }
 }
 
 /* Tablets */
@@ -741,6 +752,10 @@ a { color: inherit; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }
+
+  .proyectos-par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proyectos-par .diagrama { order: -1; }
+  .proyectos-par .proyecto__cabecera { padding: var(--esp-3) var(--esp-3) 0; }
 
   .estudio { grid-template-columns: minmax(0, 1fr) 15rem; }
 
@@ -768,7 +783,7 @@ a { color: inherit; }
 
   /* El diagrama ocupa la columna izquierda; cabecera y pie, la derecha.
      El detalle va abajo a todo el ancho: al abrirse no estira el diagrama. */
-  .proyecto {
+  .proyecto--principal {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
@@ -776,13 +791,13 @@ a { color: inherit; }
       "diagrama pie"
       "detalle detalle";
   }
-  .proyecto__cabecera { grid-area: cabecera; padding: 3rem 3rem 0; }
-  .proyecto__pie { grid-area: pie; padding: 0 3rem 3rem; }
-  .proyecto__mas { grid-area: detalle; }
-  .proyecto__mas summary { padding-inline: var(--esp-4); }
-  .proyecto__detalle { padding: 0 var(--esp-4) var(--esp-4); }
-  .diagrama { --conexion: 2rem; grid-area: diagrama; padding: var(--esp-4); }
-  .capa { flex: 1; max-height: 10rem; } /* aprovecha el alto de la tarjeta */
+  .proyecto--principal .proyecto__cabecera { grid-area: cabecera; padding: 3rem 3rem 0; }
+  .proyecto--principal .proyecto__pie { grid-area: pie; padding: 0 3rem 3rem; }
+  .proyecto--principal .proyecto__mas { grid-area: detalle; }
+  .proyecto--principal .proyecto__mas summary { padding-inline: var(--esp-4); }
+  .proyecto--principal .proyecto__detalle { padding: 0 var(--esp-4) var(--esp-4); }
+  .proyecto--principal .diagrama { --conexion: 2rem; grid-area: diagrama; padding: var(--esp-4); }
+  .proyecto--principal .capa { flex: 1; max-height: 10rem; } /* aprovecha el alto de la tarjeta */
   .capturas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Las tres capas en el centro; lenguajes y herramientas a los costados */
