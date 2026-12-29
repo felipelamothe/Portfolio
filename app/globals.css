@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* ---------- 1. Colores ----------
+   light-dark(claro, oscuro) elige según color-scheme. Sin elección guardada manda
+   el sistema; el botón de tema cambia color-scheme desde BotonTema.tsx. */
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#ededee, #181415);
+  --texto: light-dark(#1e1719, #eee8e9);
+  --suave: light-dark(#5b5053, #b8acaf);
+  --linea: light-dark(#c4bec0, #493d40);
+  /* Bordó: todo lo que está "por dentro" */
+  --bordo: light-dark(#651028, #6f1730);
+  --bordo-hondo: light-dark(#430818, #4a0d1e);
+  --sobre-bordo: #f4eaec;
+  --acento: light-dark(#7d1733, #ec9fb0);
+
+  --corte: 57%;
+}
+
+/* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, max-w-pagina... */
+@theme inline {
+  --color-*: initial;
+  --color-fondo: var(--fondo);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-linea: var(--linea);
+  --color-bordo: var(--bordo);
+  --color-bordo-hondo: var(--bordo-hondo);
+  --color-sobre-bordo: var(--sobre-bordo);
+  --color-acento: var(--acento);
+
+  --font-sans: var(--fuente-archivo), system-ui, sans-serif;
+
+  /* Escala de letras: de texto a afiche */
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-guia: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  --text-guia--line-height: 1.4;
+  --text-sub: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
+  --text-sub--line-height: 1.12;
+  --text-titulo: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
+  --text-titulo--line-height: 0.94;
+
+  --spacing-margen: clamp(1.25rem, 4vw, 4rem);
+  --spacing-seccion: clamp(4.5rem, 9vw, 9rem);
+}
+
+/* ---------- 2. Base ---------- */
+@layer base {
+  /* El espacio de Archivo es angosto, sobre todo en negrita. Va en cada elemento
+     porque un valor en em se hereda ya calculado. */
+  * { word-spacing: 0.05em; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* alto de la cabecera fija */
+  }
+
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-weight: 450;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  button, summary { cursor: pointer; }
+}
+
+/* ---------- 3. Piezas propias ---------- */
+
+/* Letra angosta de afiche. Archivo es variable: el ancho va de 62 % a 125 %. */
+@utility angosta {
+  font-stretch: 68%;
+  letter-spacing: -0.01em;
+  word-spacing: 0.1em;
+}
+
+@utility ancha {
+  font-stretch: 108%;
+  letter-spacing: -0.045em;
+}
+
+/* Contorno: lo terminado o visto en la cursada, frente a lo lleno, que es lo actual. */
+@utility contorno {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.25px, 0.16vw, 2.25px) var(--texto);
+}
+
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.375rem;
+  border: 2px solid currentColor;
+  font-weight: 700;
+  transition: background-color 150ms, color 150ms;
+
+  &:active { transform: translateY(2px); }
+}
+
+/* El nombre por fuera y por dentro. --corte es la posición de la división. */
+@property --corte {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 57%;
+}
+
+.nombre {
+  animation: abrir 1.2s cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+@keyframes abrir {
+  from { --corte: 100%; }
+}
+
+.nombre__fuera { clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+
+.nombre__letras {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 850;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.nombre__letras span { margin-left: -0.045em; }
+.nombre__letras span:first-child { font-size: 32vw; font-stretch: 78%; }
+.nombre__letras span:last-child { font-size: 24vw; font-stretch: 78%; }
+
+@media (min-width: 48rem) {
+  .nombre__letras span:first-child { font-size: min(25.5vw, 47svh); font-stretch: 108%; }
+  .nombre__letras span:last-child { font-size: min(18.9vw, 35svh); font-stretch: 108%; }
+}
+
+/* Las tecnologías se ven a través de las letras: la capa de arriba se multiplica
+   con la trama. Blanco x trama = trama; bordó x trama = bordó. */
+.nombre__trama {
+  background: #f1dfe2;
+  color: #b8848f;
+  font: 750 clamp(0.875rem, 1.6vw, 1.5rem) / 1.15 var(--font-sans);
+  font-stretch: 75%;
+}
+
+.nombre__mascara {
+  background: var(--bordo);
+  color: #fff;
+  mix-blend-mode: multiply;
+}
+
+/* Detalle desplegable: se abre con suavidad donde el navegador lo permite. */
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 250ms ease-out, content-visibility 250ms allow-discrete;
+}
+
+details[open]::details-content { height: auto; }
+
+:root { interpolate-size: allow-keywords; }
+
+/* ---------- 4. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, ::before, ::after, ::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
