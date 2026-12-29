@@ -554,7 +554,7 @@ a { color: inherit; }
 
 .grupo--lenguajes,
 .grupo--herramientas { background: var(--celeste); }
-.grupo--frontend { box-shadow: inset 0 0 0 2px var(--tinta); }
+.grupo--frontend { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--tinta); }
 .grupo--backend { background: var(--sol); }
 .grupo--datos { background: var(--tinta); color: var(--blanco); }
 
