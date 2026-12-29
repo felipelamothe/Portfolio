@@ -691,6 +691,17 @@ html:not(.js) .tema-boton { visibility: hidden; }
 
 .contacto__lista a:hover { color: var(--sol); }
 
+/* Copiar el correo. Sin JavaScript no funciona, así que no se muestra. */
+.copiar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-2);
+  padding-bottom: var(--esp-2);
+}
+
+html:not(.js) .copiar { display: none; }
+
 .contacto__canal { color: var(--celeste); }
 
 .contacto__valor {
@@ -808,6 +819,7 @@ html:not(.js) .tema-boton { visibility: hidden; }
     grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
+  .copiar { padding-left: calc(8rem + 0.125rem); } /* alineado con el correo */
 }
 
 /* Computadoras */

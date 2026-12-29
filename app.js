@@ -146,5 +146,20 @@ botonTema.addEventListener("click", () => {
 sistemaOscuro.addEventListener("change", mostrarTema);
 mostrarTema();
 
-/* ---------- 5. Año actual en el footer ---------- */
+/* ---------- 5. Copiar el correo ----------
+   El mensaje va en un elemento con role="status": se ve y además
+   los lectores de pantalla lo anuncian sin mover el foco. */
+const estadoCopiar = document.querySelector("#copiar-estado");
+
+document.querySelector("#copiar-correo").addEventListener("click", async () => {
+  estadoCopiar.textContent = ""; // para que se anuncie de nuevo si se copia otra vez
+  try {
+    await navigator.clipboard.writeText("felipelamothe0206@gmail.com");
+    estadoCopiar.textContent = "Correo copiado";
+  } catch {
+    estadoCopiar.textContent = "No se pudo copiar. Seleccioná el correo y copialo a mano.";
+  }
+});
+
+/* ---------- 6. Año actual en el footer ---------- */
 document.querySelector("#anio").textContent = new Date().getFullYear();
