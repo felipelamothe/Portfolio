@@ -282,26 +282,6 @@ a { color: inherit; }
   color: var(--tinta-suave);
 }
 
-.sobre-mi__subtitulo {
-  margin-top: var(--esp-4);
-  font-size: var(--texto-base);
-  letter-spacing: 0;
-}
-
-.roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--esp-1);
-  margin-top: var(--esp-2);
-}
-
-.roles li {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radio);
-  background: var(--celeste);
-  font-weight: 600;
-}
-
 .estudio {
   display: grid;
   gap: var(--esp-1) var(--esp-4);
