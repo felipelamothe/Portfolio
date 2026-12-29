@@ -46,9 +46,19 @@ Luego, abrir <http://localhost:8000>. El servidor se detiene con `Ctrl + C`.
 - Diseño adaptable a computadoras, tablets y celulares.
 - Menú hamburguesa en pantallas chicas.
 - Desplazamiento suave e indicador de la sección actual.
+- Modo oscuro: sigue la preferencia del sistema, se cambia con un botón y recuerda la elección.
+- Detalle de cada proyecto desplegable con `<details>`, que funciona sin JavaScript.
+- Botón para copiar el correo, con confirmación visible y para lectores de pantalla.
+- Metadatos Open Graph para compartir el sitio en LinkedIn.
 - Diagramas de proyectos interactivos: al elegir una capa se resaltan sus tecnologías.
 - Navegación con teclado y respeto por la preferencia de movimiento reducido.
 - Año del footer automático.
+
+## Modo oscuro
+
+- Los colores están al principio de `styles.css`. `light-dark(claro, oscuro)` elige uno según `color-scheme`, sin repetir reglas para cada tema. Requiere un navegador de mayo de 2024 o posterior.
+- Sin elección guardada, manda la preferencia del sistema.
+- El botón guarda la elección en `localStorage`. Un script corto en el `<head>` la aplica antes de que se dibuje la página, para que no parpadee.
 
 ## Capturas
 
@@ -63,6 +73,8 @@ Las capturas van en `assets/images/proyectos/`. Cada proyecto tiene en `index.ht
 ## Pendiente para la entrega final
 
 - Publicar el sitio.
+- Completar `og:url` y `og:image` en `index.html` con la dirección final y una imagen de 1200 x 627 px.
+- Completar en `index.html` los comentarios `PENDIENTE` con el desafío y la decisión técnica de cada proyecto.
 - Agregar capturas reales de los proyectos.
 - Sumar el enlace al repositorio de Avengers cuando esté disponible.
 
