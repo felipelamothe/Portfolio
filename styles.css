@@ -145,8 +145,12 @@ a, button, summary { touch-action: manipulation; }
   padding: 0 var(--esp-3);
   border: 2px solid currentColor;
   border-radius: var(--radio);
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color var(--transicion), color var(--transicion);
 }
 
@@ -805,9 +809,9 @@ html:not(.js) .copiar { display: none; }
   .estudio { grid-template-columns: minmax(0, 1fr) 15rem; }
 
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grupo--frontend, .grupo--backend, .grupo--datos { grid-column: 1 / -1; }
   .grupo--herramientas { grid-column: 2; grid-row: 1; }
   .grupo--frontend, .grupo--backend, .grupo--datos {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 9rem minmax(0, 1fr);
     align-items: baseline;

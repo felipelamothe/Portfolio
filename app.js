@@ -149,12 +149,13 @@ mostrarTema();
 /* ---------- 5. Copiar el correo ----------
    El mensaje va en un elemento con role="status": se ve y además
    los lectores de pantalla lo anuncian sin mover el foco. */
+const enlaceCorreo = document.querySelector('.contacto a[href^="mailto:"]');
 const estadoCopiar = document.querySelector("#copiar-estado");
 
 document.querySelector("#copiar-correo").addEventListener("click", async () => {
   estadoCopiar.textContent = ""; // para que se anuncie de nuevo si se copia otra vez
   try {
-    await navigator.clipboard.writeText("felipelamothe0206@gmail.com");
+    await navigator.clipboard.writeText(enlaceCorreo.pathname); // mailto:correo → correo
     estadoCopiar.textContent = "Correo copiado";
   } catch {
     estadoCopiar.textContent = "No se pudo copiar. Seleccioná el correo y copialo a mano.";
