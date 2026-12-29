@@ -17,8 +17,8 @@
   --linea: #cbd8e2;
 
   --fuente: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
-  --texto-chico: 0.9375rem;
-  --texto-base: 1.0625rem;
+  --texto-chico: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --texto-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --texto-grande: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
   --titulo-3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
   --titulo-2: clamp(2rem, 1.6rem + 1.7vw, 3rem);
@@ -29,7 +29,7 @@
   --esp-3: 1.5rem;
   --esp-4: 2.5rem;
   --esp-5: 4rem;
-  --esp-seccion: clamp(3rem, 9vw, 7.5rem);
+  --esp-seccion: clamp(2.25rem, 8vw, 6.5rem);
 
   --ancho: 75rem;
   --alto-header: 4rem;
@@ -266,7 +266,7 @@ a { color: inherit; }
 
 .dos-columnas {
   display: grid;
-  gap: var(--esp-4);
+  gap: var(--esp-3);
 }
 
 /* ---------- 7. Sobre mí y formación ---------- */
@@ -284,16 +284,16 @@ a { color: inherit; }
 
 .estudio {
   display: grid;
-  gap: var(--esp-1) var(--esp-4);
-  padding-block: var(--esp-3);
+  gap: 0 var(--esp-4);
+  padding-block: var(--esp-2);
   border-top: 1px solid var(--linea);
 }
 
 .estudio:first-child { border-top: 2px solid var(--tinta); }
 
 .estudio h3 {
-  margin-bottom: 0.375rem;
-  font-size: 1.3125rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.1875rem;
   line-height: 1.25;
 }
 
@@ -327,7 +327,7 @@ a { color: inherit; }
    En celular se apilan en ese orden: el nombre del proyecto aparece antes que el diagrama.
    Desde tablet, en las tarjetas chicas el diagrama va arriba; en computadora,
    el de CETIS pasa a la izquierda (ver sección 11). */
-.proyecto__cabecera { padding: var(--esp-4) var(--esp-3) var(--esp-3); }
+.proyecto__cabecera { padding: var(--esp-3); }
 .proyecto__pie { padding: 0 var(--esp-3) var(--esp-3); }
 .proyecto__detalle { max-width: 48rem; padding: 0 var(--esp-3) var(--esp-3); }
 
@@ -554,11 +554,11 @@ a { color: inherit; }
 /* ---------- 9. Tecnologías ---------- */
 .stack {
   display: grid;
-  gap: var(--esp-2);
+  gap: 0.75rem;
 }
 
 .grupo {
-  padding: var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
   border-radius: calc(var(--radio) * 2);
 }
 
@@ -571,7 +571,7 @@ a { color: inherit; }
 .stack + .stack__titulo { margin-top: var(--esp-4); }
 
 .grupo h4 {
-  margin-bottom: var(--esp-2);
+  margin-bottom: 0.25rem;
   font-size: var(--texto-base);
   letter-spacing: 0;
 }
@@ -579,8 +579,8 @@ a { color: inherit; }
 .grupo ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  font-size: var(--texto-grande);
+  gap: 0 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.4;
@@ -596,21 +596,19 @@ a { color: inherit; }
    para que se distingan de las usadas en proyectos. */
 .cursada {
   display: grid;
-  max-width: 48rem;
+  gap: 0 var(--esp-4);
 }
 
 .cursada li {
-  padding-block: var(--esp-2);
+  padding-block: 0.75rem;
   border-top: 1px solid var(--linea);
   color: var(--tinta-suave);
 }
 
-.cursada li:last-child { border-bottom: 1px solid var(--linea); }
-
 .cursada strong {
   display: block;
   color: var(--tinta);
-  font-size: var(--texto-grande);
+  font-size: 1.1875rem;
   line-height: 1.3;
 }
 
@@ -636,7 +634,7 @@ a { color: inherit; }
 .contacto__lista a {
   display: grid;
   gap: 0.125rem;
-  padding-block: var(--esp-3);
+  padding-block: var(--esp-2);
   text-decoration: none;
   transition: color var(--transicion);
 }
@@ -716,7 +714,19 @@ a { color: inherit; }
   .js .menu__lista a { font-size: 1.25rem; }
 
   /* Para acortar la página en celular */
-  .capas { width: min(100%, 20rem); }
+  .hero__grilla { gap: var(--esp-3); padding-block: var(--esp-3) var(--esp-4); }
+  .acciones { margin-top: var(--esp-3); }
+  .capas { width: min(100%, 17.5rem); }
+  .seccion__encabezado { margin-bottom: var(--esp-3); }
+  .diagrama { --conexion: 0.75rem; padding-block: var(--esp-2); }
+  .capa { padding-block: 0.625rem; }
+  .capa__partes { margin-top: 0.375rem; }
+  .capa__partes span { padding-inline: 0.5rem; font-size: 0.8125rem; }
+  .tecnologias { gap: 0.375rem; margin-top: var(--esp-2); }
+  .tecnologias li { padding: 0.125rem 0.5rem; }
+  .proyecto .boton { margin-top: var(--esp-2); }
+  .proyecto__pie { padding-bottom: var(--esp-2); }
+  .contacto__lista a { padding-block: 0.75rem; }
 }
 
 /* En celular y tablet, los diagramas chicos muestran solo el nombre de cada capa */
@@ -742,6 +752,13 @@ a { color: inherit; }
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grupo--frontend, .grupo--backend, .grupo--datos { grid-column: 1 / -1; }
   .grupo--herramientas { grid-column: 2; grid-row: 1; }
+  .grupo--frontend, .grupo--backend, .grupo--datos {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: var(--esp-3);
+  }
+  .cursada { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .contacto__lista a {
     grid-template-columns: 8rem minmax(0, 1fr);
@@ -779,13 +796,6 @@ a { color: inherit; }
   .proyecto--principal .diagrama { --conexion: 2rem; grid-area: diagrama; padding: var(--esp-4); }
   .proyecto--principal .capa { flex: 1; max-height: 10rem; } /* aprovecha el alto de la tarjeta */
   .capturas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  /* Las tres capas en el centro; lenguajes y herramientas a los costados */
-  .stack { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); }
-  .grupo--lenguajes { grid-column: 1; grid-row: 1 / 4; }
-  .grupo--frontend, .grupo--backend, .grupo--datos { grid-column: 2; }
-  .grupo--herramientas { grid-column: 3; grid-row: 1 / 4; }
-  .grupo--lenguajes ul, .grupo--herramientas ul { flex-direction: column; }
 }
 
 /* ---------- 12. Movimiento reducido ---------- */
