@@ -7,14 +7,25 @@
 }
 
 :root {
-
+  /* Paleta: colores fijos, iguales en los dos temas */
   --celeste: #a8d4f2;
   --celeste-suave: #e6f2fb;
   --sol: #ffc933;
   --tinta: #14202b;
   --tinta-suave: #475764; 
   --blanco: #ffffff;
-  --linea: #cbd8e2;
+
+  /* Colores según su función: light-dark(claro, oscuro).
+     El navegador elige según color-scheme (ver html, en la sección 2). */
+  --fondo: light-dark(var(--blanco), #0f1922);
+  --fondo-suave: light-dark(var(--celeste-suave), #14222e);
+  --fondo-celeste: light-dark(var(--celeste), #1b3a51);
+  --fondo-contacto: light-dark(var(--tinta), #0a1118);
+  --tarjeta: light-dark(var(--blanco), #1d2e3c);
+  --etiqueta: light-dark(var(--celeste-suave), #2b4152);
+  --texto: light-dark(var(--tinta), #eaf3fa);
+  --texto-suave: light-dark(var(--tinta-suave), #adc0ce);
+  --linea: light-dark(#cbd8e2, #3a5063);
 
   --fuente: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
   --texto-chico: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
@@ -45,7 +56,8 @@
 }
 
 html {
-  color-scheme: light;
+  /* Sigue la preferencia del sistema. El botón la cambia desde app.js. */
+  color-scheme: light dark;
   scroll-behavior: smooth;
   /* Evita que el header fijo tape el título al navegar */
   scroll-padding-top: var(--alto-header);
@@ -54,8 +66,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--blanco);
-  color: var(--tinta);
+  background: var(--fondo);
+  color: var(--texto);
   font-family: var(--fuente);
   font-size: var(--texto-base);
   line-height: 1.6;
@@ -90,7 +102,7 @@ a { color: inherit; }
 
 /* Foco visible para quienes navegan con teclado */
 :focus-visible {
-  outline: 3px solid var(--tinta);
+  outline: 3px solid var(--texto);
   outline-offset: 3px;
 }
 
@@ -119,8 +131,8 @@ a, button, summary { touch-action: manipulation; }
   left: var(--esp-1);
   z-index: 20;
   padding: var(--esp-1) var(--esp-2);
-  background: var(--tinta);
-  color: var(--blanco);
+  background: var(--texto);
+  color: var(--fondo);
   transform: translateY(-200%);
 }
 
@@ -131,7 +143,7 @@ a, button, summary { touch-action: manipulation; }
   align-items: center;
   min-height: 3rem;
   padding: 0 var(--esp-3);
-  border: 2px solid var(--tinta);
+  border: 2px solid currentColor;
   border-radius: var(--radio);
   font-weight: 600;
   text-decoration: none;
@@ -139,13 +151,14 @@ a, button, summary { touch-action: manipulation; }
 }
 
 .boton--lleno {
-  background: var(--tinta);
-  color: var(--blanco);
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--fondo);
 }
 
 /* Cada botón conserva su aspecto y solo cambia de tono: el principal sigue siendo el principal */
 .boton:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
-.boton--lleno:hover { background: color-mix(in srgb, var(--tinta) 82%, var(--celeste)); }
+.boton--lleno:hover { background: color-mix(in srgb, var(--texto) 82%, var(--celeste)); }
 .boton:active { transform: translateY(2px); }
 
 /* ---------- 4. Header y menú ---------- */
@@ -153,13 +166,14 @@ a, button, summary { touch-action: manipulation; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--celeste);
+  background: var(--fondo-celeste);
 }
 
 .header__fila {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0 var(--esp-2);
   min-height: var(--alto-header);
 }
 
@@ -188,11 +202,31 @@ a, button, summary { touch-action: manipulation; }
 
 .menu__lista a[aria-current] { text-decoration-thickness: 4px; }
 
+/* Botón de modo oscuro. Sin JavaScript no funciona, así que no se muestra
+   (visibility conserva su lugar y evita que el menú se mueva al cargar). */
+.tema-boton,
+.menu-boton {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tema-boton:hover,
+.menu-boton:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.tema-boton { display: grid; place-content: center; margin-left: auto; }
+html:not(.js) .tema-boton { visibility: hidden; }
+
 .menu-boton { display: none; }
 
 /* ---------- 5. Hero ---------- */
 .hero {
-  background: var(--celeste);
+  background: var(--fondo-celeste);
   overflow: hidden;
 }
 
@@ -243,7 +277,7 @@ a, button, summary { touch-action: manipulation; }
   right: 0;
   padding-top: 0.5rem;
   padding-left: 0.75rem;
-  border-top: 2px solid var(--tinta);
+  border-top: 2px solid var(--texto);
   font-size: clamp(0.8125rem, 3.6vw, var(--texto-chico));
   line-height: 1.3;
 }
@@ -260,7 +294,7 @@ a, button, summary { touch-action: manipulation; }
 /* ---------- 6. Secciones ---------- */
 .seccion { padding-block: var(--esp-seccion); }
 .seccion--pegada { padding-top: 0; }
-.seccion--suave { background: var(--celeste-suave); }
+.seccion--suave { background: var(--fondo-suave); }
 
 .seccion__encabezado {
   display: grid;
@@ -283,7 +317,7 @@ a, button, summary { touch-action: manipulation; }
 .sobre-mi__texto {
   max-width: 40rem;
   margin-top: var(--esp-2);
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .estudio {
@@ -293,7 +327,7 @@ a, button, summary { touch-action: manipulation; }
   border-top: 1px solid var(--linea);
 }
 
-.estudio:first-child { border-top: 2px solid var(--tinta); }
+.estudio:first-child { border-top: 2px solid var(--texto); }
 
 .estudio h3 {
   margin-bottom: 0.25rem;
@@ -301,12 +335,12 @@ a, button, summary { touch-action: manipulation; }
   line-height: 1.25;
 }
 
-.estudio p { color: var(--tinta-suave); }
-.estudio .estudio__fecha { color: var(--tinta); font-weight: 500; }
+.estudio p { color: var(--texto-suave); }
+.estudio .estudio__fecha { color: var(--texto); font-weight: 500; }
 
 .estudio__estado {
   display: block;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: var(--texto-chico);
   font-weight: 400;
 }
@@ -316,7 +350,7 @@ a, button, summary { touch-action: manipulation; }
   display: grid;
   overflow: hidden;
   border-radius: calc(var(--radio) * 2);
-  background: var(--blanco);
+  background: var(--tarjeta);
 }
 
 /* Los otros dos proyectos: uno al lado del otro desde tablet */
@@ -349,8 +383,8 @@ a, button, summary { touch-action: manipulation; }
   cursor: pointer;
 }
 
-.proyecto__mas summary:hover { background: var(--celeste-suave); }
-.proyecto__mas summary:active { background: var(--celeste); }
+.proyecto__mas summary:hover { background: var(--etiqueta); }
+.proyecto__mas summary:active { background: var(--fondo-celeste); }
 
 .proyecto__mas summary::-webkit-details-marker { display: none; }
 
@@ -378,7 +412,7 @@ a, button, summary { touch-action: manipulation; }
   flex-direction: column;
   justify-content: center;
   padding: var(--esp-3);
-  background: var(--celeste);
+  background: var(--fondo-celeste);
 }
 
 .capa + .capa { margin-top: var(--conexion); }
@@ -405,7 +439,7 @@ a, button, summary { touch-action: manipulation; }
   top: 100%;
   left: 50%;
   height: var(--conexion);
-  border-left: 2px dashed var(--tinta);
+  border-left: 2px dashed var(--texto);
 }
 
 .capa--interfaz { background: var(--blanco); }
@@ -421,7 +455,7 @@ a, button, summary { touch-action: manipulation; }
 
 /* Capa elegida: app.js cambia aria-pressed a "true" */
 .capa[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--celeste), 0 0 0 6px var(--tinta);
+  box-shadow: 0 0 0 3px var(--fondo-celeste), 0 0 0 6px var(--texto);
 }
 
 .capa__nombre {
@@ -452,9 +486,9 @@ a, button, summary { touch-action: manipulation; }
 .diagrama__resultado:not(:empty) {
   margin-top: var(--esp-3);
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--tinta);
+  border-left: 4px solid var(--texto);
   border-radius: var(--radio);
-  background: var(--blanco);
+  background: var(--tarjeta);
   font-size: var(--texto-chico);
   line-height: 1.45;
 }
@@ -474,7 +508,7 @@ a, button, summary { touch-action: manipulation; }
 
 .captura figcaption {
   margin-top: 0.375rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: var(--texto-chico);
 }
 
@@ -490,14 +524,15 @@ a, button, summary { touch-action: manipulation; }
   padding: 0.3125rem 0.625rem;
   border-radius: 4px;
   background: var(--sol);
+  color: var(--tinta);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
 }
 
 .estado--cliente {
-  background: var(--tinta);
-  color: var(--blanco);
+  background: var(--texto);
+  color: var(--fondo);
 }
 
 /* Proyecto principal: CETIS, hecho para un cliente real */
@@ -516,7 +551,7 @@ a, button, summary { touch-action: manipulation; }
 
 .proyecto__meta {
   margin-block: 0.25rem var(--esp-2);
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: var(--texto-chico);
 }
 
@@ -548,7 +583,7 @@ a, button, summary { touch-action: manipulation; }
 .tecnologias li {
   padding: 0.25rem 0.625rem;
   border-radius: 4px;
-  background: var(--celeste-suave);
+  background: var(--etiqueta);
   font-size: var(--texto-chico);
   font-weight: 500;
   transition: background-color var(--transicion), color var(--transicion);
@@ -556,8 +591,8 @@ a, button, summary { touch-action: manipulation; }
 
 /* Tecnología que pertenece a la capa elegida */
 .tecnologias .resaltada {
-  background: var(--tinta);
-  color: var(--blanco);
+  background: var(--texto);
+  color: var(--fondo);
 }
 
 .proyecto .boton { margin-top: var(--esp-3); }
@@ -598,10 +633,14 @@ a, button, summary { touch-action: manipulation; }
 }
 
 .grupo--lenguajes,
-.grupo--herramientas { background: var(--celeste); }
-.grupo--frontend { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--tinta); }
-.grupo--backend { background: var(--sol); }
-.grupo--datos { background: var(--tinta); color: var(--blanco); }
+.grupo--herramientas { background: var(--fondo-celeste); }
+.grupo--frontend { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--tinta); color: var(--tinta); }
+.grupo--backend { background: var(--sol); color: var(--tinta); }
+.grupo--datos {
+  background: var(--tinta);
+  color: var(--blanco);
+  box-shadow: inset 0 0 0 2px light-dark(var(--tinta), var(--linea)); /* en oscuro la separa del fondo */
+}
 
 /* Tecnologías vistas en la cursada: lista simple, sin tarjetas de color,
    para que se distingan de las usadas en proyectos. */
@@ -613,12 +652,12 @@ a, button, summary { touch-action: manipulation; }
 .cursada li {
   padding-block: 0.75rem;
   border-top: 1px solid var(--linea);
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .cursada strong {
   display: block;
-  color: var(--tinta);
+  color: var(--texto);
   font-size: 1.1875rem;
   line-height: 1.3;
 }
@@ -626,7 +665,7 @@ a, button, summary { touch-action: manipulation; }
 /* ---------- 10. Contacto y footer ---------- */
 .contacto,
 .footer {
-  background: var(--tinta);
+  background: var(--fondo-contacto);
   color: var(--blanco);
 }
 
@@ -686,18 +725,8 @@ a, button, summary { touch-action: manipulation; }
     display: grid;
     place-content: center;
     gap: 7px;
-    width: 3rem;
-    height: 3rem;
     margin-right: -0.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radio);
-    background: none;
-    color: inherit;
-    cursor: pointer;
   }
-
-  .menu-boton:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 
   .menu-boton__linea {
     width: 1.5rem;
@@ -715,8 +744,8 @@ a, button, summary { touch-action: manipulation; }
     inset: 100% 0 auto;
     visibility: hidden;
     padding: 0 1.25rem var(--esp-3);
-    background: var(--celeste);
-    border-bottom: 2px solid var(--tinta);
+    background: var(--fondo-celeste);
+    border-bottom: 2px solid var(--texto);
     opacity: 0;
     transition: opacity var(--transicion), visibility var(--transicion);
   }

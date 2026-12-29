@@ -115,5 +115,36 @@ function mostrarResultado(resultado, capa, nombres) {
   resultado.scrollIntoView({ block: "nearest" });
 }
 
-/* ---------- 4. Año actual en el footer ---------- */
+/* ---------- 4. Modo oscuro ----------
+   Los colores se definen en CSS con light-dark(), que responde a color-scheme.
+   Acá solo se cambia color-scheme y se guarda la elección. Al recargar, la aplica
+   el script del <head>. */
+const raiz = document.documentElement;
+const botonTema = document.querySelector("#tema-boton");
+const sistemaOscuro = window.matchMedia("(prefers-color-scheme: dark)");
+
+function mostrarTema() {
+  const elegido = raiz.style.colorScheme; // vacío si nunca se tocó el botón
+  const oscuro = elegido ? elegido === "dark" : sistemaOscuro.matches;
+  botonTema.setAttribute("aria-pressed", String(oscuro));
+
+  // Color de la barra del navegador en celulares: el mismo del header.
+  const colorHeader = getComputedStyle(document.querySelector(".header")).backgroundColor;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = colorHeader;
+  });
+}
+
+botonTema.addEventListener("click", () => {
+  const nuevo = botonTema.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  raiz.style.colorScheme = nuevo;
+  // Si el navegador bloquea el almacenamiento, el tema cambia igual pero no se recuerda.
+  try { localStorage.setItem("tema", nuevo); } catch {}
+  mostrarTema();
+});
+
+sistemaOscuro.addEventListener("change", mostrarTema);
+mostrarTema();
+
+/* ---------- 5. Año actual en el footer ---------- */
 document.querySelector("#anio").textContent = new Date().getFullYear();

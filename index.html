@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Felipe Lamothe | Desarrollador Full Stack</title>
   <meta name="description" content="Portfolio de Felipe Lamothe, estudiante de Programación en la UTN y becario Full Stack de Fundación Pescar + J.P. Morgan. Proyectos, tecnologías y contacto.">
-  <meta name="theme-color" content="#a8d4f2">
+  <meta name="theme-color" content="#a8d4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b3a51" media="(prefers-color-scheme: dark)">
+
+  <!-- Aplica el tema guardado antes de pintar la página, para que no parpadee.
+       Va acá y no en app.js porque app.js se ejecuta después (defer). -->
+  <script>
+    try { document.documentElement.style.colorScheme = localStorage.getItem("tema") ?? ""; } catch {}
+  </script>
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -17,6 +24,12 @@
   <header class="header">
     <div class="contenedor header__fila">
       <a class="header__marca" href="#inicio">Felipe Lamothe</a>
+      <button class="tema-boton" id="tema-boton" type="button" aria-pressed="false" aria-label="Modo oscuro">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+        </svg>
+      </button>
       <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span class="menu-boton__linea"></span>
         <span class="menu-boton__linea"></span>
