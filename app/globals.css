@@ -30,8 +30,8 @@
   --titular: #cf1f2e;
   --boton: #2a0609;
   --sobre-boton: #ffffff;
-  --nombre: clamp(4.75rem, 13vw, 11.875rem);
-  --afiche: clamp(6.875rem, 31vw, 29.375rem);
+  --nombre: clamp(4rem, 10.5vw, 9.5rem);
+  --afiche: clamp(6rem, 24vw, 22.5rem);
 }
 
 .estudioya {
@@ -41,8 +41,8 @@
   --titular: #1e1b4b;
   --boton: #1e1b4b;
   --sobre-boton: #ffffff;
-  --nombre: clamp(3.75rem, 16.5vw, 15.625rem);
-  --afiche: clamp(4rem, 19.5vw, 18.5rem);
+  --nombre: clamp(3.25rem, 12vw, 11rem);
+  --afiche: clamp(3.75rem, 16vw, 15rem);
 }
 
 .avengers {
@@ -52,8 +52,8 @@
   --titular: #a9f0c4;
   --boton: #ffffff;
   --sobre-boton: #0f3d2e;
-  --nombre: clamp(3.875rem, 17.5vw, 16.75rem);
-  --afiche: clamp(4.375rem, 20.8vw, 19.75rem);
+  --nombre: clamp(3.375rem, 12.5vw, 11.5rem);
+  --afiche: clamp(4rem, 17vw, 16rem);
 }
 
 /* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, px-margen... */
@@ -76,36 +76,33 @@
 
   --font-sans: var(--fuente-schibsted), "Helvetica Neue", Arial, sans-serif;
 
-  --text-base: 1.0625rem;
-  --text-base--line-height: 1.55;
-  --text-guia: clamp(1.3125rem, 2vw, 1.8125rem);
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-guia: clamp(1.1875rem, 1.6vw, 1.5rem);
   --text-guia--line-height: 1.3;
-  --text-bajada: clamp(1.25rem, 1.8vw, 1.5625rem);
+  --text-bajada: clamp(1.125rem, 1.5vw, 1.375rem);
   --text-bajada--line-height: 1.32;
-  --text-frase: clamp(1.5rem, 2.7vw, 2.4375rem);
+  --text-frase: clamp(1.3125rem, 2.1vw, 1.9375rem);
   --text-frase--line-height: 1.2;
   --text-frase--letter-spacing: -0.015em;
-  --text-lista: clamp(1.5625rem, 3.2vw, 2.875rem);
+  --text-lista: clamp(1.3125rem, 2.2vw, 2rem);
   --text-lista--line-height: 1.2;
   --text-lista--letter-spacing: -0.02em;
   --text-nombre: var(--nombre);
   --text-nombre--line-height: 0.85;
   --text-nombre--letter-spacing: -0.055em;
-  --text-afiche: min(18vw, 21.5rem);
-  --text-afiche--line-height: 0.88;
-  --text-afiche--letter-spacing: -0.055em;
   --text-portada-proyecto: var(--afiche);
   --text-portada-proyecto--line-height: 0.85;
   --text-portada-proyecto--letter-spacing: -0.055em;
-  --text-siguiente: clamp(3.5rem, 11vw, 10rem);
+  --text-siguiente: clamp(3rem, 8vw, 7.5rem);
   --text-siguiente--line-height: 0.9;
   --text-siguiente--letter-spacing: -0.055em;
-  --text-resumen: clamp(1.3125rem, 2.2vw, 2rem);
+  --text-resumen: clamp(1.1875rem, 1.8vw, 1.625rem);
   --text-resumen--line-height: 1.28;
-  --text-subtitulo: clamp(2rem, 4.4vw, 4rem);
+  --text-subtitulo: clamp(1.75rem, 3.3vw, 3rem);
   --text-subtitulo--line-height: 1.02;
   --text-subtitulo--letter-spacing: -0.035em;
-  --text-titulo: clamp(2.75rem, 7vw, 6.5rem);
+  --text-titulo: clamp(2.25rem, 4.8vw, 4.5rem);
   --text-titulo--line-height: 0.95;
   --text-titulo--letter-spacing: -0.04em;
 
@@ -154,12 +151,12 @@
 }
 
 /* Portada: el nombre gigante, con la foto entre las dos palabras.
-   --alto es el alto del bloque y todo lo demás sale de ahí. Es el del boceto (43vw),
+   --alto es el alto del bloque y todo lo demás sale de ahí. Es el 38% del ancho,
    pero se achica si la pantalla es baja: --resto es lo que ocupan la cabecera y la
    presentación, para que los botones se vean sin bajar. */
 .portada {
   --resto: 24rem;
-  --alto: clamp(15rem, 100svh - var(--resto), max(21.125rem, min(43vw, 49.75rem)));
+  --alto: clamp(15rem, 100svh - var(--resto), max(20rem, min(38vw, 44rem)));
   --letra: min(22.5vw, var(--alto) / 1.911);
   --foto: calc(var(--alto) * 0.6);
 

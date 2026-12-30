@@ -8,9 +8,10 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
 
   return (
     <section id={id} aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos" className="aparece px-margen pt-seccion pb-[clamp(1.5rem,3vw,2.75rem)] text-titulo">
-        {titulo}
-      </h2>
+      {/* Con el color del primer proyecto: el título y su panel son una sola pieza. */}
+      <div className={`${proyectos[0].clave} bg-panel px-margen pt-bloque text-tinta`}>
+        <h2 id="titulo-proyectos" className="aparece text-titulo">{titulo}</h2>
+      </div>
 
       {proyectos.map(({ clave, nombre, capturas }) => {
         const { bajada, detalle, stack, captura } = t.proyectos[clave];
@@ -23,7 +24,7 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
             className={`${clave} group grid items-end gap-x-[5vw] overflow-hidden bg-panel px-margen pt-panel text-tinta md:grid-cols-[1fr_1.3fr]`}
           >
             <ViewTransition name={`nombre-${clave}`} share="crecer" default="none">
-              <h3 className={`w-fit text-nombre text-titular ${conCola ? "mb-[clamp(2.25rem,5.5vw,5.25rem)]" : "mb-7"} ${compacto ? "self-start" : "md:col-span-2"}`}>{nombre}</h3>
+              <h3 className={`aparece w-fit text-nombre text-titular ${conCola ? "mb-[clamp(2.25rem,5.5vw,5.25rem)]" : "mb-7"} ${compacto ? "self-start" : "md:col-span-2"}`}>{nombre}</h3>
             </ViewTransition>
 
             <div className={`aparece pb-panel ${capturas ? "" : "md:col-span-2"}`}>
@@ -37,14 +38,14 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
 
             {capturas && (
               // El margen negativo tapa el hueco que deja la imagen al subir.
-              <div className={`-mb-2 flex items-end justify-center gap-[3%] transition-transform duration-300 group-hover:-translate-y-2 ${compacto ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}>
+              <div className={`aparece -mb-2 flex items-end justify-center gap-[3%] transition-transform duration-300 group-hover:-translate-y-2 ${compacto ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}>
                 <img
                   src={`/imagenes/${clave}/inicio.webp`}
                   width={1920}
                   height={1200}
                   alt={captura}
                   loading="lazy"
-                  className={`hidden rounded-t-xl md:block ${compacto ? "w-[71%]" : "aspect-[1280/755] w-full object-cover object-top"}`}
+                  className={`hidden rounded-t-xl md:block ${compacto ? "w-[71%]" : `${conCola ? "aspect-[1135/629]" : "aspect-[1280/755]"} w-full object-cover object-top`}`}
                 />
                 <img
                   src={`/imagenes/${clave}/inicio-celular.webp`}
