@@ -202,6 +202,22 @@
   from { translate: 0 8%; }
 }
 
+/* Aparición al bajar, sin JavaScript: el avance depende del scroll. Si el navegador
+   no lo soporta, o al imprimir, el contenido se ve directamente. */
+@utility aparece {
+  @media screen {
+    @supports (animation-timeline: view()) {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 14rem);
+    }
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; translate: 0 2rem; }
+}
+
 /* El nombre del proyecto crece del panel a su página (ViewTransition, de React). */
 ::view-transition-group(.crecer) {
   animation-duration: 350ms;

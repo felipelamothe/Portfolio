@@ -8,7 +8,7 @@ export function Contacto({ t }: { t: Textos }) {
 
   return (
     <section id={t.secciones.contacto.id} aria-labelledby="titulo-contacto" className="bg-azul px-margen pt-[clamp(3rem,6vw,5.625rem)] text-white">
-      <h2 id="titulo-contacto" className="mb-[clamp(1.5rem,3vw,2.75rem)] text-afiche">
+      <h2 id="titulo-contacto" className="aparece mb-[clamp(1.5rem,3vw,2.75rem)] text-afiche">
         {titulo}
       </h2>
       <p className="mb-4 max-w-[30em] text-[1.1875rem]">{texto}</p>

@@ -8,7 +8,7 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
 
   return (
     <section id={id} aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos" className="px-margen pt-seccion pb-[clamp(1.5rem,3vw,2.75rem)] text-titulo">
+      <h2 id="titulo-proyectos" className="aparece px-margen pt-seccion pb-[clamp(1.5rem,3vw,2.75rem)] text-titulo">
         {titulo}
       </h2>
 
@@ -26,7 +26,7 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
               <h3 className={`w-fit text-nombre text-titular ${conCola ? "mb-[clamp(2.25rem,5.5vw,5.25rem)]" : "mb-7"} ${compacto ? "self-start" : "md:col-span-2"}`}>{nombre}</h3>
             </ViewTransition>
 
-            <div className={`pb-panel ${capturas ? "" : "md:col-span-2"}`}>
+            <div className={`aparece pb-panel ${capturas ? "" : "md:col-span-2"}`}>
               <p className="mb-3.5 max-w-[24em] text-bajada font-semibold">{bajada}</p>
               <p className="mb-6 max-w-[34em] text-tinta-suave">{detalle}</p>
               <p className={`mb-7 font-semibold ${conCola ? "text-titular" : ""}`}>{stack}</p>

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section>
+    <section className="aparece">
       <h2 className="mb-[clamp(1.25rem,2.4vw,2.125rem)] max-w-[17em] text-subtitulo">{titulo}</h2>
       {children}
     </section>
@@ -23,7 +23,7 @@ export function Captura({ archivo, celular, alt, epigrafe, prioridad, recorte = 
         height={celular ? 1688 : 1200}
         alt={alt}
         loading={prioridad ? undefined : "lazy"}
-        className={`h-auto w-full rounded-[10px] object-cover object-top outline outline-linea ${recorte}`}
+        className={`h-auto w-full rounded-[10px] object-cover object-top transition-transform duration-300 hover:-translate-y-1 outline outline-linea ${recorte}`}
       />
       <figcaption className="mt-2.5 text-suave">{epigrafe}</figcaption>
     </figure>

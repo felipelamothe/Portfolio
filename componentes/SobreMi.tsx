@@ -5,10 +5,10 @@ export function SobreMi({ t }: { t: Textos }) {
 
   return (
     <section id={id} aria-labelledby="titulo-sobre-mi" className="px-margen py-seccion">
-      <h2 id="titulo-sobre-mi" className="mb-[clamp(1.75rem,4vw,3.5rem)] text-titulo">
+      <h2 id="titulo-sobre-mi" className="aparece mb-[clamp(1.75rem,4vw,3.5rem)] text-titulo">
         {nombre}
       </h2>
-      <div className="grid gap-x-[7vw] gap-y-12 md:grid-cols-[1.2fr_1fr]">
+      <div className="aparece grid gap-x-[7vw] gap-y-12 md:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="mb-6 text-frase font-semibold">{t.sobreMi.frase}</p>
           <p className="max-w-[36em] text-suave">{t.sobreMi.detalle}</p>

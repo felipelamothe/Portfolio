@@ -3,11 +3,11 @@ import type { Textos } from "@/textos";
 export function Tecnologias({ t }: { t: Textos }) {
   const { id, nombre } = t.secciones.tecnologias;
   const { grupos, vistas } = t.tecnologias;
-  const fila = "grid gap-x-[5vw] gap-y-1 border-t border-linea py-6 md:grid-cols-[12rem_1fr]";
+  const fila = "aparece grid gap-x-[5vw] gap-y-1 border-t border-linea py-6 md:grid-cols-[12rem_1fr]";
 
   return (
     <section id={id} aria-labelledby="titulo-tecnologias" className="px-margen pb-seccion">
-      <h2 id="titulo-tecnologias" className="mb-[clamp(1.25rem,3vw,2.5rem)] text-titulo">
+      <h2 id="titulo-tecnologias" className="aparece mb-[clamp(1.25rem,3vw,2.5rem)] text-titulo">
         {nombre}
       </h2>
       <dl>
