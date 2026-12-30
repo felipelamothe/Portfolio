@@ -8,183 +8,81 @@
 :root {
   color-scheme: light dark;
 
-  --fondo: light-dark(#ededee, #181415);
-  --texto: light-dark(#1e1719, #eee8e9);
-  --suave: light-dark(#5b5053, #b8acaf);
-  --linea: light-dark(#c4bec0, #493d40);
-  /* Bordó: todo lo que está "por dentro" */
-  --bordo: light-dark(#651028, #6f1730);
-  --bordo-hondo: light-dark(#430818, #4a0d1e);
-  --sobre-bordo: #f4eaec;
-  --acento: light-dark(#7d1733, #ec9fb0);
-
-  --corte: 57%;
+  --fondo: light-dark(#ffffff, #0d0f1a);
+  --texto: light-dark(#0d0f1a, #f4f5fa);
+  --suave: light-dark(#555a73, #a9adc2);
+  --linea: light-dark(#cfd3e2, #2f3450);
 }
 
-/* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, max-w-pagina... */
+/* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, px-margen... */
 @theme inline {
   --color-*: initial;
+  --color-white: #ffffff;
   --color-fondo: var(--fondo);
   --color-texto: var(--texto);
   --color-suave: var(--suave);
   --color-linea: var(--linea);
-  --color-bordo: var(--bordo);
-  --color-bordo-hondo: var(--bordo-hondo);
-  --color-sobre-bordo: var(--sobre-bordo);
-  --color-acento: var(--acento);
+  /* Fijos: no cambian con el tema */
+  --color-azul: #2b44f0;
+  --color-azul-hondo: #1a2fc4;
+  --color-noche: #0d0f1a;
 
-  --font-sans: var(--fuente-archivo), system-ui, sans-serif;
+  --font-sans: var(--fuente-schibsted), "Helvetica Neue", Arial, sans-serif;
 
-  /* Escala de letras: de texto a afiche */
   --text-base: 1.0625rem;
-  --text-base--line-height: 1.6;
-  --text-guia: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
-  --text-guia--line-height: 1.4;
-  --text-sub: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
-  --text-sub--line-height: 1.12;
-  --text-titulo: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
-  --text-titulo--line-height: 0.94;
+  --text-base--line-height: 1.55;
+  --text-guia: clamp(1.3125rem, 2vw, 1.8125rem);
+  --text-guia--line-height: 1.3;
+  --text-titulo: clamp(2.75rem, 7vw, 6.5rem);
+  --text-titulo--line-height: 0.95;
+  --text-titulo--letter-spacing: -0.04em;
 
-  --spacing-margen: clamp(1.25rem, 4vw, 4rem);
-  --spacing-seccion: clamp(4.5rem, 9vw, 9rem);
+  /* Margen lateral. En pantallas de más de 1840 px, centra el contenido. */
+  --spacing-margen: max(1rem, 3vw, (100vw - 115rem) / 2);
 }
 
 /* ---------- 2. Base ---------- */
 @layer base {
-  /* El espacio de Archivo es angosto, sobre todo en negrita. Va en cada elemento
-     porque un valor en em se hereda ya calculado. */
-  * { word-spacing: 0.05em; }
-  h1, h2, h3, h4, strong, .font-bold, .font-bold span, .boton { word-spacing: 0.12em; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 4rem; /* alto de la cabecera fija */
-  }
+  html { scroll-behavior: smooth; }
 
   body {
     background: var(--fondo);
     color: var(--texto);
-    font-weight: 450;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
+  h1, h2, h3 { font-weight: 800; }
 
   p { text-wrap: pretty; }
 
   :focus-visible {
     outline: 3px solid currentColor;
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
 
-  button, summary { cursor: pointer; }
+  button { cursor: pointer; }
 }
 
 /* ---------- 3. Piezas propias ---------- */
 
-/* Letra angosta de afiche. Archivo es variable: el ancho va de 62 % a 125 %. */
-@utility angosta {
-  font-stretch: 68%;
-  letter-spacing: -0.01em;
-  word-spacing: 0.1em;
-}
-
-@utility ancha {
-  font-stretch: 108%;
-  letter-spacing: -0.045em;
-}
-
-/* Contorno: lo terminado o visto en la cursada, frente a lo lleno, que es lo actual. */
-@utility contorno {
-  color: transparent;
-  -webkit-text-stroke: clamp(1.25px, 0.16vw, 2.25px) var(--texto);
-}
-
 @utility boton {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0.5rem 1.375rem;
-  border: 2px solid currentColor;
+  display: inline-block;
+  padding: 0.75rem 1.375rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
   font-weight: 700;
-  transition: background-color 150ms, color 150ms;
+  transition: opacity 150ms, translate 150ms;
 
-  &:active { transform: translateY(2px); }
+  &:hover { opacity: 0.82; }
+  &:active { translate: 0 2px; }
+  @media (width < 40rem) { padding-inline: 1.125rem; }
 }
-
-/* El nombre por fuera y por dentro. --corte es la posición de la división. */
-@property --corte {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 57%;
-}
-
-.nombre {
-  animation: abrir 1.2s cubic-bezier(0.7, 0, 0.15, 1);
-}
-
-@keyframes abrir {
-  from { --corte: 100%; }
-}
-
-.nombre__fuera { clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
-
-.nombre__letras {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-weight: 850;
-  line-height: 0.84;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.nombre__letras span { margin-left: -0.045em; }
-.nombre__letras span:first-child { font-size: 32vw; font-stretch: 78%; }
-.nombre__letras span:last-child { font-size: 24vw; font-stretch: 78%; }
-
-@media (min-width: 48rem) {
-  /* Ocupa el ancho de la página, salvo que la pantalla sea baja: ahí se achica para que
-     también entren la cabecera y la presentación (15.5rem entre las dos). */
-  .nombre__letras { --letra: min(25.5vw, max(8rem, (100svh - 15.5rem) / 1.47)); }
-  .nombre__letras span:first-child { font-size: var(--letra); font-stretch: 108%; }
-  .nombre__letras span:last-child { font-size: calc(var(--letra) * 0.74); font-stretch: 108%; }
-}
-
-/* Las tecnologías se ven a través de las letras: la capa de arriba se multiplica
-   con la trama. Blanco x trama = trama; bordó x trama = bordó. */
-.nombre__trama {
-  background: #f1dfe2;
-  color: #b8848f;
-  font: 750 clamp(0.875rem, 1.6vw, 1.5rem) / 1.15 var(--font-sans);
-  font-stretch: 75%;
-}
-
-.nombre__mascara {
-  background: var(--bordo);
-  color: #fff;
-  mix-blend-mode: multiply;
-}
-
-/* Detalle desplegable: se abre con suavidad donde el navegador lo permite. */
-details::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 250ms ease-out, content-visibility 250ms allow-discrete;
-}
-
-details[open]::details-content { height: auto; }
-
-:root { interpolate-size: allow-keywords; }
 
 /* ---------- 4. Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  *, ::before, ::after, ::details-content {
+  *, ::before, ::after {
     animation: none !important;
     transition: none !important;
   }

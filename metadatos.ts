@@ -3,7 +3,7 @@ import { rutas, URL_SITIO } from "./datos";
 import { textos, type Idioma } from "./textos";
 
 export function crearMetadatos(idioma: Idioma): Metadata {
-  const { titulo, descripcion, imagen } = textos[idioma].meta;
+  const { titulo, descripcion } = textos[idioma].meta;
 
   const metadatos: Metadata = {
     title: titulo,
@@ -24,17 +24,9 @@ export function crearMetadatos(idioma: Idioma): Metadata {
     ...metadatos,
     metadataBase: new URL(URL_SITIO),
     alternates: { canonical: rutas[idioma], languages: { "es-AR": rutas.es, en: rutas.en } },
-    openGraph: {
-      ...metadatos.openGraph,
-      url: rutas[idioma],
-      images: [{ url: `/compartir-${idioma}.png`, width: 1200, height: 630, alt: imagen }],
-    },
+    openGraph: { ...metadatos.openGraph, url: rutas[idioma] },
   };
 }
 
-export const colorNavegador: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ededee" },
-    { media: "(prefers-color-scheme: dark)", color: "#181415" },
-  ],
-};
+// La barra del navegador en celulares toma el azul de la portada.
+export const colorNavegador: Viewport = { themeColor: "#2b44f0" };
