@@ -83,7 +83,7 @@ export const en: Textos = {
           "That’s why PostgreSQL has the final say. One exclusion constraint keeps a practitioner’s appointments from overlapping, and another does the same for each room.",
       },
       demo: {
-        consigna: "Someone has already booked 10:45 to 11:30. Pick a start time for your 45-minute appointment.",
+        consigna: "Someone has already booked 10:45 to 11:30. Your appointment lasts 45 minutes: pick a start time.",
         ocupado: "Taken",
         tuyo: "Yours",
         rechazado: "Rejected",
