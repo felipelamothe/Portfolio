@@ -2,9 +2,9 @@ import type { Idioma } from "./textos";
 
 // Datos que no cambian con el idioma.
 
-// PENDIENTE (Felipe): completar con la dirección final (por ejemplo, "https://...").
-// Con eso se activan la URL canónica y los enlaces entre idiomas.
-export const URL_SITIO: string = "";
+// Vercel define esta variable al publicar: el dominio propio si hay uno conectado o, si no, el .vercel.app.
+const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const URL_SITIO = dominio ? `https://${dominio}` : "http://localhost:3000";
 
 // ruta("en", "cetis") es /en/cetis/; sin proyecto, el inicio de ese idioma.
 export const ruta = (idioma: Idioma, clave?: Clave) => (idioma === "es" ? "/" : "/en/") + (clave ? `${clave}/` : "");

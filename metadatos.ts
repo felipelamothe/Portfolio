@@ -9,26 +9,25 @@ export function crearMetadatos(idioma: Idioma, clave?: Clave): Metadata {
   const titulo = proyecto ? `${proyecto.nombre} | Felipe Lamothe` : t.meta.titulo;
   const descripcion = clave ? t.paginas[clave].resumen : t.meta.descripcion;
 
-  const metadatos: Metadata = {
+  return {
+    metadataBase: new URL(URL_SITIO),
     title: titulo,
     description: descripcion,
+    alternates: {
+      canonical: ruta(idioma, clave),
+      languages: { "es-AR": ruta("es", clave), en: ruta("en", clave), "x-default": ruta("es", clave) },
+    },
     openGraph: {
       type: "website",
       title: titulo,
       description: descripcion,
+      url: ruta(idioma, clave),
+      siteName: "Felipe Lamothe",
       locale: idioma === "es" ? "es_AR" : "en_US",
       alternateLocale: idioma === "es" ? "en_US" : "es_AR",
+      images: [{ url: `/compartir/${idioma}-${clave ?? "inicio"}.jpg`, width: 1200, height: 630, alt: titulo }],
     },
-  };
-
-  // Todo esto necesita direcciones absolutas: se activa al completar URL_SITIO en datos.ts.
-  if (!URL_SITIO) return metadatos;
-
-  return {
-    ...metadatos,
-    metadataBase: new URL(URL_SITIO),
-    alternates: { canonical: ruta(idioma, clave), languages: { "es-AR": ruta("es", clave), en: ruta("en", clave) } },
-    openGraph: { ...metadatos.openGraph, url: ruta(idioma, clave) },
+    twitter: { card: "summary_large_image" },
   };
 }
 
