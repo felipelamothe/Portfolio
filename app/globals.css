@@ -78,6 +78,55 @@
   @media (width < 40rem) { padding-inline: 1.125rem; }
 }
 
+/* Portada: el nombre gigante, con la foto entre las dos palabras.
+   --alto es el alto del bloque y todo lo demás sale de ahí. Es el del boceto (43vw),
+   pero se achica si la pantalla es baja: --resto es lo que ocupan la cabecera y la
+   presentación, para que los botones se vean sin bajar. */
+.portada {
+  --resto: 24rem;
+  --alto: clamp(15rem, 100svh - var(--resto), max(21.125rem, min(43vw, 49.75rem)));
+  --letra: min(22.5vw, var(--alto) / 1.911);
+  --foto: calc(var(--alto) * 0.6);
+
+  position: relative;
+  height: var(--alto);
+  overflow: hidden;
+
+  @media (width >= 64rem) { --resto: 16rem; }
+
+  h1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding-top: calc(var(--letra) * 0.133);
+    font-size: var(--letra);
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+  }
+
+  /* Orden de las capas: Felipe, foto, Lamothe. */
+  span { position: relative; }
+  span:last-child { z-index: 2; }
+
+  img {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    /* A la altura de la "th" de Lamothe, sin salirse de la pantalla en celulares. */
+    left: min(var(--spacing-margen) + var(--letra) * 2.74, 100% - var(--foto));
+    width: var(--foto);
+    height: auto;
+  }
+
+  /* Entrada: solo movimiento, sin transparencia, así el nombre se ve desde el primer momento. */
+  span, img { animation: subir 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@keyframes subir {
+  from { translate: 0 8%; }
+}
+
 /* ---------- 4. Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

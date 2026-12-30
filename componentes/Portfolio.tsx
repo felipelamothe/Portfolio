@@ -1,5 +1,6 @@
 import { textos, type Idioma } from "@/textos";
 import { Cabecera } from "./Cabecera";
+import { Portada } from "./Portada";
 
 export function Portfolio({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
@@ -7,7 +8,9 @@ export function Portfolio({ idioma }: { idioma: Idioma }) {
   return (
     <>
       <Cabecera t={t} idioma={idioma} />
-      <main id="contenido" />
+      <main id="contenido">
+        <Portada t={t} />
+      </main>
     </>
   );
 }
