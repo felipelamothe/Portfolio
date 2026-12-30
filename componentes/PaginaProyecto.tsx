@@ -45,7 +45,8 @@ export function PaginaProyecto({ clave, idioma }: { clave: Clave; idioma: Idioma
           </dl>
         </div>
 
-        <div className={`${clave} grid gap-y-bloque px-margen py-bloque`}>
+        {/* El primer bloque no aparece con el scroll: ya se ve al entrar. */}
+        <div className={`${clave} grid gap-y-bloque px-margen py-bloque *:not-first:aparece`}>
           <Contenido t={t} />
         </div>
       </main>

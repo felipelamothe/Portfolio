@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="aparece">
+    <section>
       <h2 className="mb-[clamp(1.25rem,2.4vw,2.125rem)] max-w-[17em] text-subtitulo">{titulo}</h2>
       {children}
     </section>
