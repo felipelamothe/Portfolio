@@ -3,33 +3,30 @@ import type { Textos } from "@/textos";
 import { CopiarCorreo } from "./CopiarCorreo";
 
 export function Contacto({ t }: { t: Textos }) {
-  const [usuario, dominio] = CORREO.split("@");
+  const { titulo, texto } = t.contacto;
+  const enlace = "inline-block py-2.5 underline underline-offset-4 hover:decoration-2";
 
   return (
-    <section id={t.secciones.contacto.id} className="bg-bordo px-margen py-seccion text-sobre-bordo">
-      <h2 className="text-titulo">{t.contacto.titulo}</h2>
-      <p className="mt-5 max-w-[38rem] text-guia">{t.contacto.texto}</p>
-
-      <a
-        href={`mailto:${CORREO}`}
-        className="angosta mt-12 block w-fit text-[clamp(1.6875rem,0.2rem+6.8vw,7rem)] leading-none font-extrabold decoration-[0.06em] underline-offset-[0.14em] hover:underline"
-      >
-        {usuario}
-        <wbr />@{dominio}
-      </a>
-
-      <CopiarCorreo t={t.contacto} />
-
-      <ul className="mt-14 flex flex-wrap gap-x-10 gap-y-3 text-sub font-bold">
-        {[{ nombre: "GitHub", url: GITHUB }, { nombre: "LinkedIn", url: LINKEDIN }].map(({ nombre, url }) => (
-          <li key={nombre}>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-8 hover:decoration-4">
-              {nombre}
-              <span className="sr-only"> {t.contacto.otraPestana}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section
+      id={t.secciones.contacto.id}
+      aria-labelledby="titulo-contacto"
+      className="grid gap-x-[6vw] gap-y-8 bg-azul px-margen pt-seccion text-white md:grid-cols-[1.4fr_1fr]"
+    >
+      <div className="aparece">
+        <h2 id="titulo-contacto" className="mb-4 text-titulo">{titulo}</h2>
+        <p className="max-w-[30em] text-bajada">{texto}</p>
+      </div>
+      <div className="aparece">
+        <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href={`mailto:${CORREO}`} className={`${enlace} text-bajada font-bold [overflow-wrap:anywhere]`}>{CORREO}</a>
+          <CopiarCorreo t={t.contacto} />
+        </div>
+        <ul className="flex flex-wrap gap-x-7 border-t border-white/40 pt-3 font-semibold">
+          <li><a href={LINKEDIN} className={enlace}>LinkedIn</a></li>
+          <li><a href={GITHUB} className={enlace}>GitHub</a></li>
+          <li><a href={t.portada.cv} download className={enlace}>{t.portada.descargarCv}</a></li>
+        </ul>
+      </div>
     </section>
   );
 }

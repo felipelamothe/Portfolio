@@ -6,167 +6,245 @@ export const en: Textos = {
     titulo: "Felipe Lamothe, Full Stack developer",
     descripcion:
       "Portfolio of Felipe Lamothe, a programming student at UTN and Full Stack trainee at Fundación Pescar + J.P. Morgan. Projects, tech stack and contact details.",
-    imagen: "The name Felipe Lamothe split in two: solid letters on the outside, letters made of technologies on the inside.",
   },
 
   cabecera: {
     saltar: "Skip to content",
     menu: "Sections",
-    abrirMenu: "Open menu",
-    cerrarMenu: "Close menu",
-    idioma: "Language",
+    volver: "Back to home",
     cambiarIdioma: "ES, view in Spanish",
     modoOscuro: "Dark mode",
   },
 
   secciones: {
-    sobreMi: { id: "about", nombre: "About" },
-    formacion: { id: "education", nombre: "Education" },
     proyectos: { id: "projects", nombre: "Projects" },
+    sobreMi: { id: "about", nombre: "About" },
     tecnologias: { id: "tech", nombre: "Tech stack" },
     contacto: { id: "contact", nombre: "Contact" },
   },
 
-  inicio: {
-    rol: "Full Stack developer in training.",
-    busco: "Looking for my first junior role.",
+  portada: {
+    foto: "Portrait of Felipe Lamothe in a dark navy blazer and white shirt",
+    presentacion:
+      "Full Stack developer in training. I study programming at UTN, I’m a trainee at Fundación Pescar + J.P. Morgan, and I’m looking for my first junior role.",
     verProyectos: "See projects",
-    escribirme: "Email me",
-    porFuera: "Outside",
-    porDentro: "Inside",
-    control: "Move the cut to see what my name is made of",
-  },
-
-  sobreMi: {
-    titulo: "I prefer the part you don’t see.",
-    texto:
-      "I work on both ends of an application, but the backend is what I enjoy most: building the API, modeling the data and making everything behind the interface work.",
-    datos: {
-      centro: {
-        titulo: "A real client",
-        texto: "I’m the sole developer of CETIS, the management system for a therapy center. It’s now at the MVP stage.",
-      },
-      lider: {
-        titulo: "Tech Lead",
-        texto:
-          "I led the technical side of an academic team project. On EstudioYA, I work with branches, pull requests and code review.",
-      },
-      ingles: { titulo: "B2 English", texto: "With a Cambridge certificate." },
-    },
-  },
-
-  formacion: {
-    titulo: "Education",
-    clave: "Solid letters: in progress. Outlined: completed.",
-    enCurso: "In progress",
-    finalizado: "Completed",
-    estudios: {
-      utn: {
-        periodo: "Aug 2025 to now",
-        titulo: "Tecnicatura Universitaria en Programación",
-        aclaracion: "University technical degree in programming",
-        lugar: "Universidad Tecnológica Nacional (UTN)",
-      },
-      python: {
-        periodo: "Apr to Jun 2026",
-        titulo: "Introduction to Python",
-        aclaracion: "",
-        lugar: "Talento Tech",
-      },
-      pescar: {
-        periodo: "Nov 2026 to now",
-        titulo: "Full Stack development training scholarship",
-        aclaracion: "",
-        lugar: "Fundación Pescar + J.P. Morgan",
-      },
-    },
+    descargarCv: "Download résumé",
+    cv: "/cv/Felipe-Lamothe-CV-en.pdf",
   },
 
   proyectos: {
-    titulo: "Projects",
-    porFuera: "Outside",
-    porDentro: "Inside",
-    aporte: "What I did",
-    tecnologias: "Tech stack",
-    equipo: "Teamwork",
-    desafio: "Challenge",
-    repositorio: "View repository",
-    enGitHub: "on GitHub (opens in a new tab)",
-    capturas: "Screenshots",
+    ver: "View project",
+    cetis: {
+      bajada: "Appointments and management for a real therapy center that currently runs on WhatsApp, phone calls and spreadsheets.",
+      detalle:
+        "I’m the only developer, from the data model to the interface. It’s a work in progress: the technical foundation, API accounts and first screens are up and running.",
+      stack: "Next.js, NestJS, PostgreSQL, Prisma, Turborepo",
+      captura: "Cetis home page with six specialties to choose from",
+    },
+    estudioya: {
+      bajada: "Private tutoring by students, for students.",
+      detalle:
+        "There are three of us, and we all work on both frontend and backend. I built registration and login, the API client that renews the session, and the support module. MVP in development.",
+      stack: "Next.js, NestJS, PostgreSQL, RabbitMQ, Docker",
+      captura: "EstudioYA home page: private tutoring by students, for students",
+    },
+    avengers: {
+      bajada: "Build a team of six heroes, choose your strategy, simulate a tournament and play the final battle.",
+      detalle:
+        "An academic project by a team of ten. I was the Tech Lead: I tracked everyone’s progress and helped those who fell behind. The repository is private.",
+      stack: "Angular, NestJS, external API provided by the course",
+      captura: "Avengers final battle: your team, the rival team and the turn’s play-by-play",
+    },
+  },
+
+  paginas: {
+    verRepositorio: "View repository",
+    repositorioPrivado: "Private repository",
+    siguiente: "Next project",
 
     cetis: {
-      estado: "Real client, MVP stage",
-      nombreCompleto: "Centro Terapéutico de Intervención en Salud",
       resumen:
-        "The management system for a real therapy center. It brings appointments, schedules, and patient and practitioner data together in one place.",
-      rol: "I build all of it: architecture, frontend, backend and database.",
-      fuera: ["Patient website", "Front desk dashboard", "PWA for practitioners"],
-      dentro: ["REST API with NestJS", "Passport, JWT and Argon2", "PostgreSQL and Prisma"],
-      detalle: [
-        "Three interfaces: a patient website, a front desk dashboard and a PWA for practitioners.",
-        "Appointments, schedules and availability for each practitioner.",
-        "REST API built with NestJS, authentication with Passport and JWT, and passwords hashed with Argon2.",
-        "Monorepo with pnpm workspaces and Turborepo.",
+        "Appointments and management for Centro Terapéutico de Intervención en Salud, a therapy center. It will replace WhatsApp, phone calls and spreadsheets.",
+      ficha: [
+        { nombre: "Role", valor: "Solo full stack developer" },
+        { nombre: "Status", valor: "In development" },
+        { nombre: "Stack", valor: "Next.js, NestJS, PostgreSQL, Prisma" },
       ],
+      capturas: {
+        inicio: { alt: "Cetis home page on desktop, with six specialties to choose from", epigrafe: "Home page with the center’s specialties" },
+        celular: { alt: "Cetis home page on mobile", epigrafe: "On mobile" },
+        talleres: { alt: "Sample workshops and courses on mobile, with days and times", epigrafe: "Workshops" },
+      },
+      desafio: {
+        titulo: "Two people can’t book the same time slot",
+        problema:
+          "If two patients tap the same slot at the same moment, checking before saving isn’t enough: both can pass the check.",
+        solucion:
+          "That’s why PostgreSQL has the final say. One exclusion constraint keeps a practitioner’s appointments from overlapping, and another does the same for each room.",
+      },
+      demo: {
+        consigna: "Someone has already booked 10:45 to 11:30. Your appointment lasts 45 minutes: pick a start time.",
+        ocupado: "Taken",
+        tuyo: "Yours",
+        rechazado: "Rejected",
+        rango: "{inicio} to {fin}:",
+        mensajeGuardado: "the slot was free, so your appointment is saved.",
+        mensajeRechazado: "rejected, it overlaps a saved appointment.",
+        reiniciar: "Start over",
+        aclaracion: "This is a simulation in your browser that follows the same rule. In Cetis, the database does the rejecting.",
+      },
+      hoy: {
+        titulo: "Where it stands today",
+        funciona: {
+          titulo: "Already working",
+          items: [
+            "Sign-up, login, sessions and role-based permissions in the API",
+            "Complete data model with no overlapping appointments",
+            "Home and workshops connected to the API",
+            "Tests, build and CI on every pull request",
+          ],
+        },
+        sigue: {
+          titulo: "Coming next",
+          items: [
+            "Login and sign-up screens",
+            "Online booking in three steps",
+            "Mobile schedule for practitioners",
+            "Admin panel",
+          ],
+        },
+      },
+      enlaces: {
+        restricciones: "See the SQL constraints",
+        prueba: "See the test with two simultaneous bookings",
+        permisos: "See the role-based permissions code",
+      },
     },
 
     estudioya: {
-      estado: "MVP in development",
-      resumen: "A private tutoring platform that connects students and teachers to find, post and book lessons.",
-      rol: "Full Stack developer on a team of three.",
-      detalle: [
-        "Sign-up, login and logout with private routes.",
-        "API client that renews the session automatically, using TanStack Query and a session hook.",
-        "Backend support module: FAQs, a contact form and tools to manage both from the admin panel.",
-        "Research on payments with Mercado Pago, a sandbox test and an ADR documenting the decision.",
+      resumen:
+        "Private tutoring by students, for students: find a tutor, book a slot on their calendar and pay them directly.",
+      ficha: [
+        { nombre: "Role", valor: "Full stack, on a team of three" },
+        { nombre: "Status", valor: "MVP in development" },
+        { nombre: "Stack", valor: "Next.js, NestJS, PostgreSQL, Prisma, RabbitMQ" },
       ],
-      equipo:
-        "All three of us work across frontend and backend rather than splitting by area. We use feature branches, reviewed pull requests and CI.",
-      desafio:
-        "Mercado Pago was the hardest part to implement. We tested it in the sandbox and documented our research; payments for bookings and subscriptions are on the roadmap.",
+      capturas: {
+        inicio: { alt: "EstudioYA home page, with buttons to sign up and find tutors", epigrafe: "Home page" },
+        registro: { alt: "Sign-up form with name, email and password", epigrafe: "Sign-up" },
+        ingreso: { alt: "Login form with email and password", epigrafe: "Login" },
+        buscar: { alt: "Tutor search with filters and two sample tutors", epigrafe: "Tutor search, already working. Sample data" },
+        agenda: { alt: "Design proposal for the tutor’s weekly schedule", epigrafe: "Tutor schedule, a design proposal: not built yet" },
+      },
+      aporte: {
+        titulo: "What I built",
+        frontend: {
+          titulo: "Frontend",
+          items: [
+            "Sign-up, login and logout, with private routes",
+            "API client that renews the session on its own",
+            "Session hook with TanStack Query",
+          ],
+        },
+        backend: {
+          titulo: "Backend",
+          items: [
+            "Support module: FAQs and contact form",
+            "Managing support requests from the admin panel",
+            "Mercado Pago research, tested in the sandbox",
+          ],
+        },
+        equipo: "I’m building this project with",
+        y: "and",
+      },
+      sesion: {
+        titulo: "Many requests, a single renewal",
+        texto:
+          "Each refresh token works only once. If the session expires and two requests try to renew it with the same token, the API treats it as theft and closes every session. So the client I wrote groups those requests together.",
+        pasos: [
+          { titulo: "The session expires", texto: "Several requests fail at almost the same time." },
+          { titulo: "Only one renews it", texto: "The first asks for a renewal and the rest wait for that same result." },
+          { titulo: "They all retry", texto: "Every request goes out again with the new session, and the user never notices." },
+        ],
+      },
+      pagos: {
+        titulo: "From charging a fee to staying out of the money",
+        texto:
+          "We looked into charging for each lesson through Mercado Pago, a Latin American payment platform, and keeping a commission. Every tutor would have had to open and link a seller account, which is a lot to ask of students. The team decided that students would transfer the money straight to the tutor, and we recorded it in a decision document.",
+        pasos: [
+          { titulo: "The student books", texto: "They see the tutor’s bank alias, name and amount. The spot is held." },
+          { titulo: "They pay and report it", texto: "From their own bank. Attaching the receipt is optional." },
+          { titulo: "The tutor confirms", texto: "Only then is the lesson confirmed." },
+        ],
+      },
+      hoy: "What works now and what’s next",
+      enlaces: {
+        renovacion: "See the renewal code",
+        investigacion: "Read the research (in Spanish)",
+        decision: "Read the team’s decision (in Spanish)",
+      },
     },
 
     avengers: {
-      estado: "Academic project",
-      resumen: "A themed web app with a frontend, our own backend and an external API provided by the course.",
-      rol: "Tech Lead and Full Stack developer, on a team.",
-      detalle: [
-        "Technical coordination of the team as Tech Lead.",
-        "Team setup and final battle features, on both the frontend (Angular) and the backend (NestJS).",
-        "Integration between the frontend, the backend and the external API.",
+      resumen:
+        "A web app where you play through a hero tournament: build a team of six, choose your strategy and make it to the final battle.",
+      ficha: [
+        { nombre: "Role", valor: "Tech Lead and full stack developer" },
+        { nombre: "Team", valor: "Ten people, academic project" },
+        { nombre: "Stack", valor: "Angular, NestJS, external API provided by the course" },
       ],
-      desafio:
-        "Setting up a team took many API calls, and at first I found it hard to follow the data from one to the next. The final battle relied on features my teammates were building, so my part depended on their progress.",
+      capturas: {
+        equipo: { alt: "Team setup screen: hero catalog on the left and the six chosen heroes on the right", epigrafe: "Team setup" },
+        batalla: { alt: "Final battle: the player’s team, the rival team and the turn’s play-by-play", epigrafe: "Final battle" },
+      },
+      juego: {
+        titulo: "How it works",
+        pasos: [
+          { titulo: "Set up the team", texto: "Add five heroes to your leader, then choose who starts and your strategy. I built this part, backend and frontend." },
+          { titulo: "Simulate the tournament", texto: "32 teams, with a group stage and knockout rounds." },
+          { titulo: "Prepare for the final", texto: "Spend the points you earned on upgrades." },
+          { titulo: "Final battle", texto: "Turn by turn, against the other finalist. I built it with two teammates." },
+        ],
+      },
+      equipo: {
+        titulo: "Coordinating ten people",
+        frase:
+          "It was my biggest challenge. As Tech Lead, I kept track of everyone’s progress and helped those who fell behind.",
+        ayuda:
+          "If someone broke something on their branch, I helped them fix it. If they were lost, we’d get on a call and work through it together.",
+        aporte:
+          "Each of us owned one feature. Mine was the team setup, end to end: the Angular screen, which calls our NestJS backend, which in turn calls the API provided by the course.",
+      },
     },
+  },
+
+  sobreMi: {
+    frase:
+      "I’ve been drawn to this world since I was a kid, but I started coding when I finished high school and began my degree. Away from the computer, music is my passion.",
+    detalle:
+      "I’m from Buenos Aires. I work on frontend and backend, solo and in teams, with branches, pull requests and code review. I speak English at a B2 level, with a Cambridge certificate.",
+    formacion: "Education",
+    estudios: [
+      { titulo: "Full Stack Programming Scholarship", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Since November 2026" },
+      { titulo: "University Technical Degree in Programming", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Since August 2025" },
+      { titulo: "Introduction to Python", lugar: "Talento Tech", fecha: "April to June 2026" },
+    ],
   },
 
   tecnologias: {
-    titulo: "Tech stack",
-    usadas: "Used in my projects",
-    grupos: {
-      lenguajes: "Languages",
-      frontend: "Frontend",
-      backend: "Backend",
-      datos: "Databases",
-      herramientas: "Tools",
-    },
-    apiRest: "REST APIs",
-    cursada: "Studied at UTN and in courses",
-    materias: {
-      programacion: { tecnologias: "C# and C++", lugar: "Programming I, II and III (UTN)" },
-      bases: { tecnologias: "MySQL and MongoDB", lugar: "Databases I and II (UTN)" },
-      python: { tecnologias: "Python", lugar: "Introduction to Python (Talento Tech)" },
-    },
+    grupos: [
+      { nombre: "Frontend", lista: "TypeScript, React, Next.js, Angular, Tailwind CSS, TanStack Query" },
+      { nombre: "Backend", lista: "Node.js, NestJS, REST APIs, Prisma, PostgreSQL, RabbitMQ" },
+      { nombre: "Tools", lista: "Git, GitHub, Docker, Turborepo" },
+    ],
+    vistas: { nombre: "Studied at UTN and in courses", lista: "C#, C++, Python, MySQL, MongoDB" },
   },
 
   contacto: {
-    titulo: "Contact",
-    texto: "If you’re hiring for a junior role or want to talk about any of my projects, send me an email.",
+    titulo: "Email me",
+    texto: "If you’re hiring for a junior role or want to talk about one of my projects, drop me an email and I’ll get back to you.",
     copiar: "Copy email",
     copiado: "Email copied",
     error: "Couldn’t copy it. Select the email address and copy it manually.",
-    otraPestana: "(opens in a new tab)",
   },
-
-  pie: { arriba: "Back to top" },
 };

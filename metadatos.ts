@@ -1,40 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { rutas, URL_SITIO } from "./datos";
+import { proyectos, ruta, URL_SITIO, type Clave } from "./datos";
 import { textos, type Idioma } from "./textos";
 
-export function crearMetadatos(idioma: Idioma): Metadata {
-  const { titulo, descripcion, imagen } = textos[idioma].meta;
+// Sin clave, los del inicio.
+export function crearMetadatos(idioma: Idioma, clave?: Clave): Metadata {
+  const t = textos[idioma];
+  const proyecto = proyectos.find((p) => p.clave === clave);
+  const titulo = proyecto ? `${proyecto.nombre} | Felipe Lamothe` : t.meta.titulo;
+  const descripcion = clave ? t.paginas[clave].resumen : t.meta.descripcion;
 
-  const metadatos: Metadata = {
+  return {
+    metadataBase: new URL(URL_SITIO),
     title: titulo,
     description: descripcion,
+    alternates: {
+      canonical: ruta(idioma, clave),
+      languages: { "es-AR": ruta("es", clave), en: ruta("en", clave), "x-default": ruta("es", clave) },
+    },
     openGraph: {
       type: "website",
       title: titulo,
       description: descripcion,
+      url: ruta(idioma, clave),
+      siteName: "Felipe Lamothe",
       locale: idioma === "es" ? "es_AR" : "en_US",
       alternateLocale: idioma === "es" ? "en_US" : "es_AR",
+      images: [{ url: `/compartir/${idioma}-${clave ?? "inicio"}.jpg`, width: 1200, height: 630, alt: titulo }],
     },
-  };
-
-  // Todo esto necesita direcciones absolutas: se activa al completar URL_SITIO en datos.ts.
-  if (!URL_SITIO) return metadatos;
-
-  return {
-    ...metadatos,
-    metadataBase: new URL(URL_SITIO),
-    alternates: { canonical: rutas[idioma], languages: { "es-AR": rutas.es, en: rutas.en } },
-    openGraph: {
-      ...metadatos.openGraph,
-      url: rutas[idioma],
-      images: [{ url: `/compartir-${idioma}.png`, width: 1200, height: 630, alt: imagen }],
-    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
-export const colorNavegador: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ededee" },
-    { media: "(prefers-color-scheme: dark)", color: "#181415" },
-  ],
-};
+// La barra del navegador en celulares toma el color de arriba de la página.
+export function crearViewport(clave?: Clave): Viewport {
+  return { themeColor: proyectos.find((p) => p.clave === clave)?.color ?? "#2b44f0" };
+}

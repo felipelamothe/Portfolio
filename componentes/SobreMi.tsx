@@ -1,18 +1,27 @@
 import type { Textos } from "@/textos";
 
 export function SobreMi({ t }: { t: Textos }) {
-  const { titulo, texto, datos } = t.sobreMi;
+  const { id, nombre } = t.secciones.sobreMi;
 
   return (
-    <section id={t.secciones.sobreMi.id} aria-label={t.secciones.sobreMi.nombre} className="border-t border-linea px-margen py-seccion">
-      <h2 className="angosta max-w-[13ch] text-[clamp(3.5rem,1.2rem+10vw,10.5rem)] leading-[0.88]">{titulo}</h2>
-      <p className="mt-8 ml-auto max-w-[36rem] text-guia">{texto}</p>
+    <section id={id} aria-labelledby="titulo-sobre-mi" className="px-margen py-seccion">
+      <h2 id="titulo-sobre-mi" className="aparece mb-[clamp(1.75rem,4vw,3.5rem)] text-titulo">
+        {nombre}
+      </h2>
+      <div className="aparece grid gap-x-[6vw] gap-y-5 md:grid-cols-[1.4fr_1fr]">
+        <p className="text-frase font-semibold">{t.sobreMi.frase}</p>
+        <p className="max-w-[36em] text-suave">{t.sobreMi.detalle}</p>
+      </div>
 
-      <ul className="mt-16 grid gap-x-12 gap-y-10 md:mt-24 md:grid-cols-[1.35fr_1fr_1fr]">
-        {[datos.centro, datos.lider, datos.ingles].map((dato) => (
-          <li key={dato.titulo} className="border-t-4 border-acento pt-5">
-            <h3 className="text-[clamp(2rem,1.2rem+2.2vw,3.5rem)] leading-none">{dato.titulo}</h3>
-            <p className="mt-4 max-w-[34ch] text-suave">{dato.texto}</p>
+      <h3 className="aparece mt-bloque mb-[clamp(1.25rem,2.4vw,2.125rem)] text-subtitulo">{t.sobreMi.formacion}</h3>
+      <ul>
+        {t.sobreMi.estudios.map(({ titulo, lugar, fecha }) => (
+          <li key={titulo} className="aparece grid items-baseline gap-x-[6vw] gap-y-1 border-t-2 border-texto py-6 md:grid-cols-[1.4fr_1fr]">
+            <strong className="text-lista">{titulo}</strong>
+            <p>
+              <span className="block text-bajada font-semibold">{lugar}</span>
+              <span className="text-suave">{fecha}</span>
+            </p>
           </li>
         ))}
       </ul>
