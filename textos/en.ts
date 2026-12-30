@@ -49,11 +49,11 @@ export const en: Textos = {
       captura: "EstudioYA home page: private tutoring by students, for students",
     },
     avengers: {
-      bajada: "Pick six characters, plan your strategy, simulate battles and make it to the final battle against Doom.",
+      bajada: "Build a team of six heroes, choose your strategy, simulate a tournament and play the final battle.",
       detalle:
         "An academic project by a team of ten. I was the Tech Lead: I tracked everyone’s progress and helped those who fell behind. The repository is private.",
       stack: "Angular, NestJS, external API provided by the course",
-      captura: "",
+      captura: "Avengers final battle: your team, the rival team and the turn’s play-by-play",
     },
   },
 
@@ -187,19 +187,23 @@ export const en: Textos = {
 
     avengers: {
       resumen:
-        "A web app inspired by Doomsday: build a team of six, choose your strategy and make it to the final battle against Doom.",
+        "A web app where you play through a hero tournament: build a team of six, choose your strategy and make it to the final battle.",
       ficha: [
         { nombre: "Role", valor: "Tech Lead and full stack developer" },
         { nombre: "Team", valor: "Ten people, academic project" },
         { nombre: "Stack", valor: "Angular, NestJS, external API provided by the course" },
       ],
+      capturas: {
+        equipo: { alt: "Team setup screen: hero catalog on the left and the six chosen heroes on the right", epigrafe: "Team setup" },
+        batalla: { alt: "Final battle: the player’s team, the rival team and the turn’s play-by-play", epigrafe: "Final battle" },
+      },
       juego: {
         titulo: "How it works",
         pasos: [
-          { titulo: "Pick six", texto: "The characters come from the course’s API." },
-          { titulo: "Set up the team", texto: "I built this part, backend and frontend." },
-          { titulo: "Simulate battles", texto: "Try out a strategy and adjust it." },
-          { titulo: "Final battle", texto: "Doom shows up. I built it with two teammates." },
+          { titulo: "Set up the team", texto: "Add five heroes to your leader, then choose who starts and your strategy. I built this part, backend and frontend." },
+          { titulo: "Simulate the tournament", texto: "32 teams, with a group stage and knockout rounds." },
+          { titulo: "Prepare for the final", texto: "Spend the points you earned on upgrades." },
+          { titulo: "Final battle", texto: "Turn by turn, against the other finalist. I built it with two teammates." },
         ],
       },
       equipo: {
@@ -209,7 +213,7 @@ export const en: Textos = {
         ayuda:
           "If someone broke something on their branch, I helped them fix it. If they were lost, we’d get on a call and work through it together.",
         aporte:
-          "Each of us owned one feature. Mine was the team setup, including all of its backend and frontend. I also built the communication between Angular, NestJS and the external API.",
+          "Each of us owned one feature. Mine was the team setup, end to end: the Angular screen, which calls our NestJS backend, which in turn calls the API provided by the course.",
       },
     },
   },
@@ -221,9 +225,9 @@ export const en: Textos = {
       "I’m from Buenos Aires. I work on frontend and backend, solo and in teams, with branches, pull requests and code review. I speak English at a B2 level, with a Cambridge certificate.",
     formacion: "Education",
     estudios: [
-      { titulo: "Full Stack Programming Scholarship", lugar: "Fundación Pescar + J.P. Morgan. Since November 2026" },
-      { titulo: "University Technical Degree in Programming", lugar: "UTN. Since August 2025" },
-      { titulo: "Introduction to Python", lugar: "Talento Tech. April to June 2026" },
+      { titulo: "Full Stack Programming Scholarship", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Since November 2026" },
+      { titulo: "University Technical Degree in Programming", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Since August 2025" },
+      { titulo: "Introduction to Python", lugar: "Talento Tech", fecha: "April to June 2026" },
     ],
   },
 

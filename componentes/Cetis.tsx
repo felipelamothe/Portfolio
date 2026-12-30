@@ -10,8 +10,8 @@ export function Cetis({ t: { paginas: { cetis: t } } }: { t: Textos }) {
         <div className="col-span-2 md:col-span-1">
           <Captura archivo="cetis/inicio" {...t.capturas.inicio} prioridad />
         </div>
-        <Captura archivo="cetis/inicio-celular" celular {...t.capturas.celular} />
-        <Captura archivo="cetis/talleres-celular" celular {...t.capturas.talleres} />
+        <Captura archivo="cetis/inicio-celular" medidas={[780, 1688]} {...t.capturas.celular} />
+        <Captura archivo="cetis/talleres-celular" medidas={[780, 1688]} {...t.capturas.talleres} />
       </div>
 
       <Bloque titulo={t.desafio.titulo}>

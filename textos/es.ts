@@ -49,11 +49,11 @@ export const es = {
       captura: "Inicio de EstudioYA: clases particulares hechas por estudiantes, para estudiantes",
     },
     avengers: {
-      bajada: "Elegís seis personajes, armás la estrategia, simulás batallas y llegás a la batalla final contra Doom.",
+      bajada: "Armás un equipo de seis héroes, elegís la estrategia, simulás un torneo y jugás la batalla final.",
       detalle:
         "Proyecto académico de diez personas. Fui el Tech Lead: seguí el avance de cada uno y ayudé a los que se atrasaban. El repositorio es privado.",
       stack: "Angular, NestJS, API externa de la cátedra",
-      captura: "",
+      captura: "Batalla final de Avengers: tu equipo, el equipo rival y el relato del turno",
     },
   },
 
@@ -188,19 +188,23 @@ export const es = {
 
     avengers: {
       resumen:
-        "Una web inspirada en Doomsday: armás un equipo de seis, elegís la estrategia y llegás a la batalla final contra Doom.",
+        "Una web para jugar un torneo de héroes: armás un equipo de seis, elegís la estrategia y llegás a la batalla final.",
       ficha: [
         { nombre: "Rol", valor: "Tech Lead y full stack" },
         { nombre: "Equipo", valor: "Diez personas, proyecto académico" },
         { nombre: "Stack", valor: "Angular, NestJS, API externa de la cátedra" },
       ],
+      capturas: {
+        equipo: { alt: "Pantalla para configurar el equipo: catálogo de héroes a la izquierda y los seis elegidos a la derecha", epigrafe: "Configurar equipo" },
+        batalla: { alt: "Batalla final: el equipo del jugador, el equipo rival y el relato del turno", epigrafe: "Batalla final" },
+      },
       juego: {
         titulo: "Cómo se juega",
         pasos: [
-          { titulo: "Elegís seis", texto: "Los personajes salen de la API de la cátedra." },
-          { titulo: "Configurás el equipo", texto: "Esta parte la hice yo, backend y frontend." },
-          { titulo: "Simulás batallas", texto: "Probás una estrategia y la ajustás." },
-          { titulo: "Batalla final", texto: "Aparece Doom. La programé con dos compañeros." },
+          { titulo: "Configurás el equipo", texto: "Sumás cinco héroes al líder, elegís quiénes arrancan y la estrategia. Esta parte la hice yo, backend y frontend." },
+          { titulo: "Simulás el torneo", texto: "32 equipos, con fase de grupos y eliminatorias." },
+          { titulo: "Preparás la final", texto: "Usás los puntos que ganaste para comprar mejoras." },
+          { titulo: "Batalla final", texto: "Por turnos, contra el otro finalista. La programé con dos compañeros." },
         ],
       },
       equipo: {
@@ -210,7 +214,7 @@ export const es = {
         ayuda:
           "Si alguien rompía algo en su rama, lo ayudaba a arreglarlo. Si estaba perdido, hacíamos una llamada y lo veíamos juntos.",
         aporte:
-          "Cada uno tenía una funcionalidad a cargo. La mía fue configurar el equipo, con todo su backend y su frontend. También programé la comunicación entre Angular, NestJS y la API externa.",
+          "Cada uno tenía una funcionalidad a cargo. La mía fue configurar el equipo, de punta a punta: la pantalla en Angular, que consulta a nuestro backend en NestJS, que a su vez consulta a la API de la cátedra.",
       },
     },
   },
@@ -222,9 +226,9 @@ export const es = {
       "Soy de Buenos Aires. Trabajo en frontend y backend, solo y en equipo, con ramas, pull requests y revisión de código. Hablo inglés B2, con certificado de Cambridge.",
     formacion: "Formación",
     estudios: [
-      { titulo: "Beca de Programación Full Stack", lugar: "Fundación Pescar + J.P. Morgan. Desde noviembre de 2026" },
-      { titulo: "Tecnicatura Universitaria en Programación", lugar: "UTN. Desde agosto de 2025" },
-      { titulo: "Iniciación con Python", lugar: "Talento Tech. Abril a junio de 2026" },
+      { titulo: "Beca de Programación Full Stack", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Desde noviembre de 2026" },
+      { titulo: "Tecnicatura Universitaria en Programación", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Desde agosto de 2025" },
+      { titulo: "Iniciación con Python", lugar: "Talento Tech", fecha: "Abril a junio de 2026" },
     ],
   },
 

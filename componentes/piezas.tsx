@@ -11,16 +11,16 @@ export function Bloque({ titulo, children }: { titulo: string; children: ReactNo
   );
 }
 
-type PropsCaptura = { archivo: string; celular?: boolean; alt: string; epigrafe: string; prioridad?: boolean; recorte?: string };
+type PropsCaptura = { archivo: string; medidas?: [ancho: number, alto: number]; alt: string; epigrafe: string; prioridad?: boolean; recorte?: string };
 
-// Todas las capturas miden 1920 x 1200, y las de celular, 780 x 1688. recorte: clase para mostrar solo la parte de arriba.
-export function Captura({ archivo, celular, alt, epigrafe, prioridad, recorte = "" }: PropsCaptura) {
+// medidas: las del archivo, para reservar su lugar antes de que cargue. recorte: clase para mostrar solo la parte de arriba.
+export function Captura({ archivo, medidas = [1920, 1200], alt, epigrafe, prioridad, recorte = "" }: PropsCaptura) {
   return (
     <figure>
       <img
         src={`/imagenes/${archivo}.webp`}
-        width={celular ? 780 : 1920}
-        height={celular ? 1688 : 1200}
+        width={medidas[0]}
+        height={medidas[1]}
         alt={alt}
         loading={prioridad ? undefined : "lazy"}
         className={`h-auto w-full rounded-[10px] object-cover object-top transition-transform duration-300 hover:-translate-y-1 outline outline-linea ${recorte}`}

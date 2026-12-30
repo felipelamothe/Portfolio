@@ -23,8 +23,7 @@ type Proyecto = { clave: Clave; nombre: string; color: string; capturas: boolean
 export const proyectos: Proyecto[] = [
   { clave: "cetis", nombre: "Cetis", color: "#ffd3d0", capturas: true, repositorio: "https://github.com/felipelamothe/Cetis" },
   { clave: "estudioya", nombre: "EstudioYA", color: "#fb7a26", capturas: true, repositorio: "https://github.com/Isidrofer/EstudioYA" },
-  // PENDIENTE (Felipe): capturas de Avengers.
-  { clave: "avengers", nombre: "Avengers", color: "#0f3d2e", capturas: false },
+  { clave: "avengers", nombre: "Avengers", color: "#0f3d2e", capturas: true },
 ];
 
 // Enlaces al código exacto. Apuntan a un commit fijo para que las líneas no se corran.
