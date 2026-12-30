@@ -40,7 +40,7 @@ export function BotonTema({ etiqueta }: { etiqueta: string }) {
       aria-pressed={oscuro}
       aria-label={etiqueta}
       onClick={cambiarTema}
-      className="grid size-11 place-content-center rounded-full bg-azul-hondo transition-opacity hover:opacity-80"
+      className="grid size-11 place-content-center rounded-full bg-(--boton) text-(--sobre-boton) transition-opacity hover:opacity-80"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />

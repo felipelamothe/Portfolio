@@ -10,6 +10,7 @@ export const es = {
   cabecera: {
     saltar: "Saltar al contenido",
     menu: "Secciones",
+    volver: "Volver al inicio",
     cambiarIdioma: "EN, ver en inglés",
     modoOscuro: "Modo oscuro",
   },
@@ -53,6 +54,164 @@ export const es = {
         "Proyecto académico de diez personas. Fui el Tech Lead: seguí el avance de cada uno y ayudé a los que se atrasaban. El repositorio es privado.",
       stack: "Angular, NestJS, API externa de la cátedra",
       captura: "",
+    },
+  },
+
+  paginas: {
+    verRepositorio: "Ver el repositorio",
+    repositorioPrivado: "Repositorio privado",
+    siguiente: "Siguiente proyecto",
+
+    cetis: {
+      resumen:
+        "Turnos y gestión para el Centro Terapéutico de Intervención en Salud. Va a reemplazar WhatsApp, llamadas y planillas.",
+      ficha: [
+        { nombre: "Rol", valor: "Desarrollo individual, full stack" },
+        { nombre: "Estado", valor: "En desarrollo" },
+        { nombre: "Stack", valor: "Next.js, NestJS, PostgreSQL, Prisma" },
+      ],
+      capturas: {
+        inicio: { alt: "Inicio de Cetis en computadora, con seis especialidades para elegir", epigrafe: "Inicio, con las especialidades del centro" },
+        celular: { alt: "Inicio de Cetis en el celular", epigrafe: "En el celular" },
+        talleres: { alt: "Talleres y cursos de ejemplo en el celular, con días y horarios", epigrafe: "Talleres" },
+      },
+      desafio: {
+        titulo: "Dos personas no pueden reservar el mismo horario",
+        problema:
+          "Si dos pacientes tocan el mismo turno a la vez, revisar antes de guardar no alcanza: los dos pueden pasar la revisión.",
+        solucion:
+          "Por eso la última palabra la tiene PostgreSQL. Una restricción de exclusión impide que dos turnos se superpongan para la misma profesional, y otra hace lo mismo con cada sala.",
+      },
+      // {inicio} y {fin} se reemplazan por la hora.
+      demo: {
+        consigna: "Otra persona ya reservó de 10:45 a 11:30. Elegí a qué hora empieza tu turno de 45 minutos.",
+        ocupado: "Ocupado",
+        tuyo: "Tu turno",
+        rechazado: "Rechazado",
+        rango: "De {inicio} a {fin}:",
+        mensajeGuardado: "horario libre, turno guardado.",
+        mensajeRechazado: "rechazado, se pisa con un turno ya guardado.",
+        reiniciar: "Empezar de nuevo",
+        aclaracion: "Es una simulación en tu navegador, con la misma regla. En Cetis, quien rechaza el turno es la base de datos.",
+      },
+      hoy: {
+        titulo: "Dónde está hoy",
+        funciona: {
+          titulo: "Ya funciona",
+          items: [
+            "Registro, ingreso, sesiones y permisos por rol en la API",
+            "Modelo de datos completo, sin turnos superpuestos",
+            "Inicio y talleres conectados a la API",
+            "Tests, build y CI en cada pull request",
+          ],
+        },
+        sigue: {
+          titulo: "Lo que sigue",
+          items: [
+            "Pantallas de ingreso y registro",
+            "Reserva online en tres pasos",
+            "Agenda de profesionales para el celular",
+            "Panel de administración",
+          ],
+        },
+      },
+      enlaces: {
+        restricciones: "Ver las restricciones en SQL",
+        prueba: "Ver el test con dos reservas simultáneas",
+        permisos: "Ver los permisos por rol en el código",
+      },
+    },
+
+    estudioya: {
+      resumen:
+        "Clases particulares hechas por estudiantes, para estudiantes: buscás un profesor, reservás en su calendario y le pagás directo.",
+      ficha: [
+        { nombre: "Rol", valor: "Full stack, en un equipo de tres" },
+        { nombre: "Estado", valor: "MVP en desarrollo" },
+        { nombre: "Stack", valor: "Next.js, NestJS, PostgreSQL, Prisma, RabbitMQ" },
+      ],
+      capturas: {
+        inicio: { alt: "Inicio de EstudioYA, con botones para registrarse y buscar profes", epigrafe: "Inicio del sitio" },
+        registro: { alt: "Formulario para crear una cuenta, con nombre, correo y contraseña", epigrafe: "Registro" },
+        ingreso: { alt: "Formulario de ingreso, con correo y contraseña", epigrafe: "Ingreso" },
+        buscar: { alt: "Búsqueda de profesores con filtros, y dos profesores de ejemplo", epigrafe: "Búsqueda de profesores, ya funciona. Datos de ejemplo" },
+        agenda: { alt: "Propuesta de la agenda semanal del profesor", epigrafe: "Agenda del profesor, propuesta de diseño: todavía no está hecha" },
+      },
+      aporte: {
+        titulo: "Qué hice yo",
+        frontend: {
+          titulo: "Frontend",
+          items: [
+            "Registro, ingreso y salida, con rutas privadas",
+            "Cliente de la API que renueva la sesión solo",
+            "Hook de sesión con TanStack Query",
+          ],
+        },
+        backend: {
+          titulo: "Backend",
+          items: [
+            "Módulo de soporte: preguntas frecuentes y contacto",
+            "Gestión de las consultas desde el panel",
+            "Investigación de Mercado Pago, probada en sandbox",
+          ],
+        },
+        equipo: "Hago el proyecto junto con",
+        y: "y",
+      },
+      sesion: {
+        titulo: "Varios pedidos, una sola renovación",
+        texto:
+          "Cada token de renovación sirve una sola vez. Si la sesión vence y dos pedidos intentan renovarla con el mismo token, la API lo toma como un robo y cierra todas las sesiones. Por eso el cliente que programé junta esos pedidos.",
+        pasos: [
+          { titulo: "Vence la sesión", texto: "Varios pedidos fallan casi al mismo tiempo." },
+          { titulo: "Renueva uno solo", texto: "El primero pide la renovación y los demás esperan ese mismo resultado." },
+          { titulo: "Se repiten todos", texto: "Cada pedido vuelve a salir con la sesión nueva, sin que la persona lo note." },
+        ],
+      },
+      pagos: {
+        titulo: "De cobrar comisión a no tocar la plata",
+        texto:
+          "Investigamos cobrar cada clase con Mercado Pago y quedarnos con una comisión. Obligaba a cada profesor a tener y vincular una cuenta de vendedor, una barrera alta para estudiantes. El equipo decidió que el alumno le transfiera directo al profesor, y lo dejamos escrito en un documento de decisión.",
+        pasos: [
+          { titulo: "El alumno reserva", texto: "Ve el alias, el titular y el monto. El lugar queda guardado." },
+          { titulo: "Transfiere y avisa", texto: "Desde su banco. Puede adjuntar el comprobante." },
+          { titulo: "El profesor confirma", texto: "Recién ahí la clase queda confirmada." },
+        ],
+      },
+      hoy: "Lo que ya funciona y lo que viene",
+      enlaces: {
+        renovacion: "Ver la renovación en el código",
+        investigacion: "Leer la investigación",
+        decision: "Leer la decisión del equipo",
+      },
+    },
+
+    avengers: {
+      resumen:
+        "Una web inspirada en Doomsday: armás un equipo de seis, elegís la estrategia y llegás a la batalla final contra Doom.",
+      ficha: [
+        { nombre: "Rol", valor: "Tech Lead y full stack" },
+        { nombre: "Equipo", valor: "Diez personas, proyecto académico" },
+        { nombre: "Stack", valor: "Angular, NestJS, API externa de la cátedra" },
+      ],
+      juego: {
+        titulo: "Cómo se juega",
+        pasos: [
+          { titulo: "Elegís seis", texto: "Los personajes salen de la API de la cátedra." },
+          { titulo: "Configurás el equipo", texto: "Esta parte la hice yo, backend y frontend." },
+          { titulo: "Simulás batallas", texto: "Probás una estrategia y la ajustás." },
+          { titulo: "Batalla final", texto: "Aparece Doom. La programé con dos compañeros." },
+        ],
+      },
+      equipo: {
+        titulo: "Coordinar a diez personas",
+        frase:
+          "Fue mi mayor desafío. Como Tech Lead, seguía el avance de cada uno y ayudaba a los que se atrasaban.",
+        ayuda:
+          "Si alguien rompía algo en su rama, lo ayudaba a arreglarlo. Si estaba perdido, hacíamos una llamada y lo veíamos juntos.",
+        aporte:
+          "Cada uno tenía una funcionalidad a cargo. La mía fue configurar el equipo, con todo su backend y su frontend. También programé la comunicación entre Angular, NestJS y la API externa.",
+      },
     },
   },
 

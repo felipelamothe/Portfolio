@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { proyectos, rutas } from "@/datos";
+import { ViewTransition } from "react";
+import { proyectos, ruta } from "@/datos";
 import type { Idioma, Textos } from "@/textos";
 
 export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
@@ -21,13 +22,15 @@ export function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
             key={clave}
             className={`${clave} group grid items-end gap-x-[5vw] overflow-hidden bg-panel px-margen pt-panel text-tinta md:grid-cols-[1fr_1.3fr]`}
           >
-            <h3 className={`text-nombre text-titular ${conCola ? "mb-[clamp(2.25rem,5.5vw,5.25rem)]" : "mb-7"} ${compacto ? "self-start" : "md:col-span-2"}`}>{nombre}</h3>
+            <ViewTransition name={`nombre-${clave}`} share="crecer" default="none">
+              <h3 className={`w-fit text-nombre text-titular ${conCola ? "mb-[clamp(2.25rem,5.5vw,5.25rem)]" : "mb-7"} ${compacto ? "self-start" : "md:col-span-2"}`}>{nombre}</h3>
+            </ViewTransition>
 
             <div className={`pb-panel ${capturas ? "" : "md:col-span-2"}`}>
               <p className="mb-3.5 max-w-[24em] text-bajada font-semibold">{bajada}</p>
               <p className="mb-6 max-w-[34em] text-tinta-suave">{detalle}</p>
               <p className={`mb-7 font-semibold ${conCola ? "text-titular" : ""}`}>{stack}</p>
-              <Link href={`${rutas[idioma]}${clave}/`} className="boton bg-(--boton) text-(--sobre-boton)">
+              <Link href={ruta(idioma, clave)} className="boton bg-(--boton) text-(--sobre-boton)">
                 {t.proyectos.ver} <span className="sr-only">{nombre}</span>
               </Link>
             </div>

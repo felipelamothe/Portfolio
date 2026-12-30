@@ -14,7 +14,15 @@
   --linea: light-dark(#cfd3e2, #2f3450);
 }
 
-/* Cada proyecto tiene sus colores, iguales en los dos temas, y el tamaño de su nombre. */
+/* El inicio y cada proyecto tienen sus colores, iguales en los dos temas.
+   --nombre y --afiche: tamaño del nombre en el panel y en la página del proyecto. */
+.inicio {
+  --panel: #2b44f0;
+  --tinta: #ffffff;
+  --boton: #1a2fc4;
+  --sobre-boton: #ffffff;
+}
+
 .cetis {
   --panel: #ffd3d0;
   --tinta: #2a0609;
@@ -23,6 +31,7 @@
   --boton: #2a0609;
   --sobre-boton: #ffffff;
   --nombre: clamp(4.75rem, 13vw, 11.875rem);
+  --afiche: clamp(6.875rem, 31vw, 29.375rem);
 }
 
 .estudioya {
@@ -33,6 +42,7 @@
   --boton: #1e1b4b;
   --sobre-boton: #ffffff;
   --nombre: clamp(3.75rem, 16.5vw, 15.625rem);
+  --afiche: clamp(4rem, 19.5vw, 18.5rem);
 }
 
 .avengers {
@@ -43,6 +53,7 @@
   --boton: #ffffff;
   --sobre-boton: #0f3d2e;
   --nombre: clamp(3.875rem, 17.5vw, 16.75rem);
+  --afiche: clamp(4.375rem, 20.8vw, 19.75rem);
 }
 
 /* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, px-margen... */
@@ -53,9 +64,9 @@
   --color-texto: var(--texto);
   --color-suave: var(--suave);
   --color-linea: var(--linea);
+  --color-rechazo: light-dark(#cf1f2e, #ff9a9f);
   /* Fijos: no cambian con el tema */
   --color-azul: #2b44f0;
-  --color-azul-hondo: #1a2fc4;
   --color-noche: #0d0f1a;
   /* Los del proyecto que los contiene: .cetis, .estudioya o .avengers */
   --color-panel: var(--panel);
@@ -83,6 +94,17 @@
   --text-afiche: min(18vw, 21.5rem);
   --text-afiche--line-height: 0.88;
   --text-afiche--letter-spacing: -0.055em;
+  --text-portada-proyecto: var(--afiche);
+  --text-portada-proyecto--line-height: 0.85;
+  --text-portada-proyecto--letter-spacing: -0.055em;
+  --text-siguiente: clamp(3.5rem, 11vw, 10rem);
+  --text-siguiente--line-height: 0.9;
+  --text-siguiente--letter-spacing: -0.055em;
+  --text-resumen: clamp(1.3125rem, 2.2vw, 2rem);
+  --text-resumen--line-height: 1.28;
+  --text-subtitulo: clamp(2rem, 4.4vw, 4rem);
+  --text-subtitulo--line-height: 1.02;
+  --text-subtitulo--letter-spacing: -0.035em;
   --text-titulo: clamp(2.75rem, 7vw, 6.5rem);
   --text-titulo--line-height: 0.95;
   --text-titulo--letter-spacing: -0.04em;
@@ -90,6 +112,7 @@
   /* Margen lateral. En pantallas de más de 1840 px, centra el contenido. */
   --spacing-margen: max(1rem, 3vw, (100vw - 115rem) / 2);
   --spacing-seccion: clamp(3.5rem, 8vw, 7.5rem);
+  --spacing-bloque: clamp(3rem, 6.5vw, 6rem);
   --spacing-panel: clamp(2rem, 4vw, 3.75rem);
 }
 
@@ -179,11 +202,17 @@
   from { translate: 0 8%; }
 }
 
+/* El nombre del proyecto crece del panel a su página (ViewTransition, de React). */
+::view-transition-group(.crecer) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* ---------- 4. Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  *, ::before, ::after {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }

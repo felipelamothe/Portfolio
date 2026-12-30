@@ -3,7 +3,7 @@ import type { Textos } from "@/textos";
 export function Portada({ t }: { t: Textos }) {
   return (
     <>
-      <div className="portada bg-azul text-white">
+      <div className="inicio portada bg-panel text-tinta">
         <h1 className="px-margen">
           <span>Felipe</span> <span>Lamothe</span>
         </h1>

@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { rutas, URL_SITIO } from "./datos";
+import { proyectos, ruta, URL_SITIO, type Clave } from "./datos";
 import { textos, type Idioma } from "./textos";
 
-export function crearMetadatos(idioma: Idioma): Metadata {
-  const { titulo, descripcion } = textos[idioma].meta;
+// Sin clave, los del inicio.
+export function crearMetadatos(idioma: Idioma, clave?: Clave): Metadata {
+  const t = textos[idioma];
+  const proyecto = proyectos.find((p) => p.clave === clave);
+  const titulo = proyecto ? `${proyecto.nombre} | Felipe Lamothe` : t.meta.titulo;
+  const descripcion = clave ? t.paginas[clave].resumen : t.meta.descripcion;
 
   const metadatos: Metadata = {
     title: titulo,
@@ -23,10 +27,12 @@ export function crearMetadatos(idioma: Idioma): Metadata {
   return {
     ...metadatos,
     metadataBase: new URL(URL_SITIO),
-    alternates: { canonical: rutas[idioma], languages: { "es-AR": rutas.es, en: rutas.en } },
-    openGraph: { ...metadatos.openGraph, url: rutas[idioma] },
+    alternates: { canonical: ruta(idioma, clave), languages: { "es-AR": ruta("es", clave), en: ruta("en", clave) } },
+    openGraph: { ...metadatos.openGraph, url: ruta(idioma, clave) },
   };
 }
 
-// La barra del navegador en celulares toma el azul de la portada.
-export const colorNavegador: Viewport = { themeColor: "#2b44f0" };
+// La barra del navegador en celulares toma el color de arriba de la página.
+export function crearViewport(clave?: Clave): Viewport {
+  return { themeColor: proyectos.find((p) => p.clave === clave)?.color ?? "#2b44f0" };
+}
