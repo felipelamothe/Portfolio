@@ -14,6 +14,37 @@
   --linea: light-dark(#cfd3e2, #2f3450);
 }
 
+/* Cada proyecto tiene sus colores, iguales en los dos temas, y el tamaño de su nombre. */
+.cetis {
+  --panel: #ffd3d0;
+  --tinta: #2a0609;
+  --tinta-suave: #2a0609;
+  --titular: #cf1f2e;
+  --boton: #2a0609;
+  --sobre-boton: #ffffff;
+  --nombre: clamp(4.75rem, 13vw, 11.875rem);
+}
+
+.estudioya {
+  --panel: #fb7a26;
+  --tinta: #1e1b4b;
+  --tinta-suave: #1e1b4b;
+  --titular: #1e1b4b;
+  --boton: #1e1b4b;
+  --sobre-boton: #ffffff;
+  --nombre: clamp(3.75rem, 16.5vw, 15.625rem);
+}
+
+.avengers {
+  --panel: #0f3d2e;
+  --tinta: #ffffff;
+  --tinta-suave: #cfe6da;
+  --titular: #a9f0c4;
+  --boton: #ffffff;
+  --sobre-boton: #0f3d2e;
+  --nombre: clamp(3.875rem, 17.5vw, 16.75rem);
+}
+
 /* Nombres para usar en las clases de Tailwind: bg-fondo, text-suave, px-margen... */
 @theme inline {
   --color-*: initial;
@@ -26,6 +57,11 @@
   --color-azul: #2b44f0;
   --color-azul-hondo: #1a2fc4;
   --color-noche: #0d0f1a;
+  /* Los del proyecto que los contiene: .cetis, .estudioya o .avengers */
+  --color-panel: var(--panel);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-titular: var(--titular);
 
   --font-sans: var(--fuente-schibsted), "Helvetica Neue", Arial, sans-serif;
 
@@ -33,12 +69,28 @@
   --text-base--line-height: 1.55;
   --text-guia: clamp(1.3125rem, 2vw, 1.8125rem);
   --text-guia--line-height: 1.3;
+  --text-bajada: clamp(1.25rem, 1.8vw, 1.5625rem);
+  --text-bajada--line-height: 1.32;
+  --text-frase: clamp(1.5rem, 2.7vw, 2.4375rem);
+  --text-frase--line-height: 1.2;
+  --text-frase--letter-spacing: -0.015em;
+  --text-lista: clamp(1.5625rem, 3.2vw, 2.875rem);
+  --text-lista--line-height: 1.2;
+  --text-lista--letter-spacing: -0.02em;
+  --text-nombre: var(--nombre);
+  --text-nombre--line-height: 0.85;
+  --text-nombre--letter-spacing: -0.055em;
+  --text-afiche: min(18vw, 21.5rem);
+  --text-afiche--line-height: 0.88;
+  --text-afiche--letter-spacing: -0.055em;
   --text-titulo: clamp(2.75rem, 7vw, 6.5rem);
   --text-titulo--line-height: 0.95;
   --text-titulo--letter-spacing: -0.04em;
 
   /* Margen lateral. En pantallas de más de 1840 px, centra el contenido. */
   --spacing-margen: max(1rem, 3vw, (100vw - 115rem) / 2);
+  --spacing-seccion: clamp(3.5rem, 8vw, 7.5rem);
+  --spacing-panel: clamp(2rem, 4vw, 3.75rem);
 }
 
 /* ---------- 2. Base ---------- */

@@ -1,6 +1,10 @@
 import { textos, type Idioma } from "@/textos";
 import { Cabecera } from "./Cabecera";
+import { Contacto } from "./Contacto";
 import { Portada } from "./Portada";
+import { Proyectos } from "./Proyectos";
+import { SobreMi } from "./SobreMi";
+import { Tecnologias } from "./Tecnologias";
 
 export function Portfolio({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma];
@@ -10,7 +14,14 @@ export function Portfolio({ idioma }: { idioma: Idioma }) {
       <Cabecera t={t} idioma={idioma} />
       <main id="contenido">
         <Portada t={t} />
+        <Proyectos t={t} idioma={idioma} />
+        <SobreMi t={t} />
+        <Tecnologias t={t} />
+        <Contacto t={t} />
       </main>
+      <footer className="bg-azul px-margen pt-[clamp(2.5rem,6vw,5rem)] pb-7 text-white">
+        Felipe Lamothe, Buenos Aires, {new Date().getFullYear()}
+      </footer>
     </>
   );
 }
