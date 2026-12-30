@@ -51,7 +51,7 @@ export function PaginaProyecto({ clave, idioma }: { clave: Clave; idioma: Idioma
         </div>
       </main>
 
-      <Link href={ruta(idioma, siguiente.clave)} className={`${siguiente.clave} group block bg-panel px-margen pt-[clamp(1.75rem,3.5vw,3.25rem)] pb-[clamp(2.25rem,5vw,4.75rem)] text-tinta`}>
+      <Link href={ruta(idioma, siguiente.clave)} className={`${siguiente.clave} group block bg-panel -outline-offset-8 px-margen pt-[clamp(1.75rem,3.5vw,3.25rem)] pb-[clamp(2.25rem,5vw,4.75rem)] text-tinta`}>
         <span className="mb-3.5 block font-semibold">{t.paginas.siguiente}</span>
         <span className="block w-fit text-siguiente font-extrabold text-titular transition-transform duration-300 group-hover:translate-x-2">{siguiente.nombre}</span>
       </Link>
