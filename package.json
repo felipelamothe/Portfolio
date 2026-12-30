@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
-    "tipos": "tsc --noEmit"
+    "tipos": "tsc --noEmit",
+    "test": "node --test componentes/turnos.test.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
