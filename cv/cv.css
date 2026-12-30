@@ -1,0 +1,12 @@
+/* Estilo de los dos CV: una hoja A4, en negro y con texto seleccionable. */
+@page { size: A4; margin: 13mm 17mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: 10pt/1.27 "Liberation Serif", "Times New Roman", serif; color: #000; }
+header { text-align: center; }
+h1 { font-size: 18pt; text-transform: uppercase; }
+h2 { margin: 7pt 0 3pt; border-bottom: 1px solid #000; font-size: 10.5pt; text-transform: uppercase; }
+a { color: inherit; }
+ul { padding-left: 14pt; }
+section + section { margin-top: 5pt; }
+.fila { display: flex; justify-content: space-between; gap: 12pt; }
+.aparte { margin-top: 2pt; }
