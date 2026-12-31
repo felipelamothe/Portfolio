@@ -6,7 +6,7 @@ import { BotonTema } from "./BotonTema";
 // Con clave, es la cabecera de la página de ese proyecto.
 export function Cabecera({ t, idioma, clave }: { t: Textos; idioma: Idioma; clave?: Clave }) {
   const otro = idioma === "es" ? "en" : "es";
-  const { proyectos, sobreMi, tecnologias, contacto } = t.secciones;
+  const { sobreMi, proyectos, formacion, tecnologias, contacto } = t.secciones;
   // En celular, la navegación baja a un segundo renglón.
   const segundoRenglon = "max-sm:order-1 max-sm:w-full";
 
@@ -25,8 +25,9 @@ export function Cabecera({ t, idioma, clave }: { t: Textos; idioma: Idioma; clav
       ) : (
         <nav aria-label={t.cabecera.menu} className={segundoRenglon}>
           <ul className="flex flex-wrap gap-x-[clamp(0.5rem,1.8vw,1.625rem)] font-medium max-sm:justify-between max-sm:text-[0.96875rem]">
-            {[proyectos, sobreMi, tecnologias, contacto].map(({ id, nombre }) => (
-              <li key={id}>
+            {[sobreMi, proyectos, formacion, tecnologias, contacto].map(({ id, nombre }) => (
+              // En pantallas chicas no entran los cinco en un renglón.
+              <li key={id} className={id === formacion.id ? "max-md:hidden" : undefined}>
                 <a href={`#${id}`} className="block py-2.5 underline-offset-4 hover:underline">
                   {nombre}
                 </a>

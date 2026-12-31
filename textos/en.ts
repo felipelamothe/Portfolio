@@ -17,16 +17,26 @@ export const en: Textos = {
   },
 
   secciones: {
-    proyectos: { id: "projects", nombre: "Projects" },
     sobreMi: { id: "about", nombre: "About" },
+    proyectos: { id: "projects", nombre: "Projects" },
+    formacion: {
+      id: "education",
+      nombre: "Education",
+      estudios: [
+        { titulo: "Full Stack Programming Scholarship", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Since November 2026" },
+        { titulo: "University Technical Degree in Programming", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Since August 2025" },
+        { titulo: "Introduction to Python", lugar: "Talento Tech", fecha: "April to June 2026" },
+      ],
+    },
     tecnologias: { id: "tech", nombre: "Tech stack" },
+    musica: { id: "music", nombre: "What I listen to" },
     contacto: { id: "contact", nombre: "Contact" },
   },
 
   portada: {
     foto: "Portrait of Felipe Lamothe in a dark navy blazer and white shirt",
     presentacion:
-      "Full Stack developer in training. I study programming at UTN, I’m a trainee at Fundación Pescar + J.P. Morgan, and I’m looking for my first junior role.",
+      "Junior Full Stack developer. I study programming at UTN, I’m a trainee at Fundación Pescar + J.P. Morgan, and I’m looking for my first job in tech.",
     verProyectos: "See projects",
     descargarCv: "Download résumé",
     cv: "/cv/Felipe-Lamothe-CV-en.pdf",
@@ -220,14 +230,12 @@ export const en: Textos = {
 
   sobreMi: {
     frase:
-      "I’ve been drawn to this world since I was a kid, but I started coding when I finished high school and began my degree. Away from the computer, music is my passion.",
-    detalle:
-      "I’m from Buenos Aires. I work on frontend and backend, solo and in teams, with branches, pull requests and code review. I speak English at a B2 level, with a Cambridge certificate.",
-    formacion: "Education",
-    estudios: [
-      { titulo: "Full Stack Programming Scholarship", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Since November 2026" },
-      { titulo: "University Technical Degree in Programming", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Since August 2025" },
-      { titulo: "Introduction to Python", lugar: "Talento Tech", fecha: "April to June 2026" },
+      "I’ve been drawn to technology since I was a kid. When I finished high school I decided to turn that interest into my career, and that’s when I started coding.",
+    detalle: [
+      "I’m from General Villegas, in Buenos Aires Province, and I live in Recoleta, Buenos Aires City. I’m studying for a University Technical Degree in Programming at UTN, and I’m a trainee in the Diseñá tu Futuro program at Fundación Pescar + J.P. Morgan, where I keep learning full stack web development and artificial intelligence.",
+      "I chose full stack because I enjoy building the interface as much as working out the logic and structure behind it. I’ve worked on projects solo and in teams, with branches, pull requests and code review. On the largest one, a team of ten, I was the Tech Lead.",
+      "Now I want to join a development team, take on new challenges and start my professional career in tech.",
+      "I speak English at a B2 level, with a Cambridge certificate. In my free time I enjoy listening to music and going to concerts.",
     ],
   },
 
@@ -238,6 +246,12 @@ export const en: Textos = {
       { nombre: "Tools", lista: "Git, GitHub, Docker, Turborepo" },
     ],
     vistas: { nombre: "Studied at UTN and in courses", lista: "C#, C++, Python, MySQL, MongoDB" },
+  },
+
+  musica: {
+    escuchar: "Listen on Spotify",
+    anterior: "Previous record",
+    siguiente: "Next record",
   },
 
   contacto: {

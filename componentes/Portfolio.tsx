@@ -1,6 +1,8 @@
 import { textos, type Idioma } from "@/textos";
 import { Cabecera } from "./Cabecera";
 import { Contacto } from "./Contacto";
+import { Formacion } from "./Formacion";
+import { Musica } from "./Musica";
 import { Portada } from "./Portada";
 import { Proyectos } from "./Proyectos";
 import { SobreMi } from "./SobreMi";
@@ -14,9 +16,11 @@ export function Portfolio({ idioma }: { idioma: Idioma }) {
       <Cabecera t={t} idioma={idioma} />
       <main id="contenido">
         <Portada t={t} />
-        <Proyectos t={t} idioma={idioma} />
         <SobreMi t={t} />
+        <Proyectos t={t} idioma={idioma} />
+        <Formacion t={t} />
         <Tecnologias t={t} />
+        <Musica seccion={t.secciones.musica} t={t.musica} />
         <Contacto t={t} />
       </main>
       <footer className="bg-azul px-margen pt-[clamp(2.5rem,6vw,5rem)] pb-7 text-white">

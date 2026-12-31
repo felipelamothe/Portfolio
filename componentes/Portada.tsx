@@ -1,11 +1,19 @@
 import type { Textos } from "@/textos";
+import { Contorno } from "./Contorno";
 
 export function Portada({ t }: { t: Textos }) {
   return (
     <>
       <div className="inicio portada bg-panel text-tinta">
         <h1 className="px-margen">
-          <span>Felipe</span> <span>Lamothe</span>
+          <span>
+            <Contorno palabra="Felipe" />
+            <span className="relleno">Felipe</span>
+          </span>{" "}
+          <span>
+            <Contorno palabra="Lamothe" desde={6} />
+            <span className="relleno">Lamothe</span>
+          </span>
         </h1>
         <img
           src="/imagenes/felipe-585.webp"
