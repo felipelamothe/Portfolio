@@ -6,6 +6,7 @@ import { Avengers } from "./Avengers";
 import { Cabecera } from "./Cabecera";
 import { Cetis } from "./Cetis";
 import { EstudioYA } from "./EstudioYA";
+import { FinDeEntrada } from "./FinDeEntrada";
 
 const contenidos = { cetis: Cetis, estudioya: EstudioYA, avengers: Avengers };
 
@@ -19,6 +20,7 @@ export function PaginaProyecto({ clave, idioma }: { clave: Clave; idioma: Idioma
 
   return (
     <>
+      <FinDeEntrada />
       <Cabecera t={t} idioma={idioma} clave={clave} />
       <main id="contenido">
         <div className={`${clave} bg-panel text-tinta`}>

@@ -17,16 +17,26 @@ export const es = {
 
   // id: el ancla en la dirección (por ejemplo, /#proyectos).
   secciones: {
-    proyectos: { id: "proyectos", nombre: "Proyectos" },
     sobreMi: { id: "sobre-mi", nombre: "Sobre mí" },
+    proyectos: { id: "proyectos", nombre: "Proyectos" },
+    formacion: {
+      id: "formacion",
+      nombre: "Formación",
+      estudios: [
+        { titulo: "Beca de Programación Full Stack", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Desde noviembre de 2026" },
+        { titulo: "Tecnicatura Universitaria en Programación", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Desde agosto de 2025" },
+        { titulo: "Iniciación con Python", lugar: "Talento Tech", fecha: "Abril a junio de 2026" },
+      ],
+    },
     tecnologias: { id: "tecnologias", nombre: "Tecnologías" },
+    musica: { id: "musica", nombre: "Lo que escucho" },
     contacto: { id: "contacto", nombre: "Contacto" },
   },
 
   portada: {
     foto: "Retrato de Felipe Lamothe, de saco azul oscuro y camisa blanca",
     presentacion:
-      "Desarrollador Full Stack en formación. Estudio en la UTN, soy becario de Fundación Pescar + J.P. Morgan y busco mi primer trabajo como Junior.",
+      "Desarrollador Full Stack Junior. Estudio en la UTN, soy becario de Fundación Pescar + J.P. Morgan y busco mi primer trabajo en IT.",
     verProyectos: "Ver proyectos",
     descargarCv: "Descargar CV",
     cv: "/cv/Felipe-Lamothe-CV-es.pdf",
@@ -221,14 +231,12 @@ export const es = {
 
   sobreMi: {
     frase:
-      "Me interesa este mundo desde chico, pero empecé a programar cuando terminé el secundario y arranqué a estudiar. Fuera de la compu, me apasiona la música.",
-    detalle:
-      "Soy de Buenos Aires. Trabajo en frontend y backend, solo y en equipo, con ramas, pull requests y revisión de código. Hablo inglés B2, con certificado de Cambridge.",
-    formacion: "Formación",
-    estudios: [
-      { titulo: "Beca de Programación Full Stack", lugar: "Fundación Pescar + J.P. Morgan", fecha: "Desde noviembre de 2026" },
-      { titulo: "Tecnicatura Universitaria en Programación", lugar: "Universidad Tecnológica Nacional (UTN)", fecha: "Desde agosto de 2025" },
-      { titulo: "Iniciación con Python", lugar: "Talento Tech", fecha: "Abril a junio de 2026" },
+      "Me interesa la tecnología desde chico. Cuando terminé el secundario decidí convertir ese interés en mi carrera, y ahí empecé a programar.",
+    detalle: [
+      "Soy de General Villegas, provincia de Buenos Aires, y vivo en Recoleta, Capital Federal. Estudio la Tecnicatura Universitaria en Programación en la UTN y soy becario del programa Diseñá tu Futuro, de Fundación Pescar + J.P. Morgan, donde sigo aprendiendo desarrollo web full stack e inteligencia artificial.",
+      "Elegí el full stack porque disfruto tanto de construir la interfaz como de pensar la lógica y la estructura que hay detrás. Hice proyectos solo y en equipo, con ramas, pull requests y revisión de código. En el más grande, de diez personas, fui el Tech Lead.",
+      "Ahora quiero sumarme a un equipo de desarrollo, afrontar nuevos desafíos y dar mis primeros pasos profesionales en IT.",
+      "Tengo nivel B2 de inglés, con certificado de Cambridge. En mis ratos libres me gusta disfrutar de la música e ir a recitales.",
     ],
   },
 
@@ -239,6 +247,12 @@ export const es = {
       { nombre: "Herramientas", lista: "Git, GitHub, Docker, Turborepo" },
     ],
     vistas: { nombre: "Vistas en la UTN y en cursos", lista: "C#, C++, Python, MySQL, MongoDB" },
+  },
+
+  musica: {
+    escuchar: "Escuchar en Spotify",
+    anterior: "Disco anterior",
+    siguiente: "Disco siguiente",
   },
 
   contacto: {

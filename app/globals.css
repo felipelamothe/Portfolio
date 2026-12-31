@@ -12,6 +12,7 @@
   --texto: light-dark(#0d0f1a, #f4f5fa);
   --suave: light-dark(#555a73, #a9adc2);
   --linea: light-dark(#cfd3e2, #2f3450);
+  --calido: light-dark(#ffeedd, #0d0f1a); /* fondo de Sobre mí */
 }
 
 /* El inicio y cada proyecto tienen sus colores, iguales en los dos temas.
@@ -64,10 +65,16 @@
   --color-texto: var(--texto);
   --color-suave: var(--suave);
   --color-linea: var(--linea);
+  --color-calido: var(--calido);
   --color-rechazo: light-dark(#cf1f2e, #ff9a9f);
   /* Fijos: no cambian con el tema */
   --color-azul: #2b44f0;
   --color-noche: #0d0f1a;
+  --color-lila: #d9ccff;
+  --color-violeta: #7b3ff2; /* títulos: se lee sobre lila y sobre noche */
+  --color-menta: #a9f0c4;
+  --color-rosa: #ffd3d0;
+  --color-naranja: #fb7a26;
   /* Los del proyecto que los contiene: .cetis, .estudioya o .avengers */
   --color-panel: var(--panel);
   --color-tinta: var(--tinta);
@@ -85,9 +92,6 @@
   --text-frase: clamp(1.3125rem, 2.1vw, 1.9375rem);
   --text-frase--line-height: 1.2;
   --text-frase--letter-spacing: -0.015em;
-  --text-lista: clamp(1.3125rem, 2.2vw, 2rem);
-  --text-lista--line-height: 1.2;
-  --text-lista--letter-spacing: -0.02em;
   --text-nombre: var(--nombre);
   --text-nombre--line-height: 0.85;
   --text-nombre--letter-spacing: -0.055em;
@@ -102,6 +106,9 @@
   --text-subtitulo: clamp(1.75rem, 3.3vw, 3rem);
   --text-subtitulo--line-height: 1.02;
   --text-subtitulo--letter-spacing: -0.035em;
+  --text-muro: clamp(1.75rem, 3.9vw, 3.75rem);
+  --text-muro--line-height: 1.08;
+  --text-muro--letter-spacing: -0.04em;
   --text-titulo: clamp(2.25rem, 4.8vw, 4.5rem);
   --text-titulo--line-height: 0.95;
   --text-titulo--letter-spacing: -0.04em;
@@ -150,6 +157,25 @@
   @media (width < 40rem) { padding-inline: 1.125rem; }
 }
 
+/* Marco con un rótulo calado en el borde. El rótulo lleva el color de fondo de su sección. */
+@utility marco {
+  position: relative;
+  padding: clamp(1.625rem, 2.2vw, 2.125rem) 1.5rem clamp(1.25rem, 1.8vw, 1.75rem);
+  border: 3px solid;
+  border-radius: 1rem;
+}
+
+@utility rotulo {
+  position: absolute;
+  top: -1.5px; /* el medio del borde */
+  left: 1rem; /* donde termina la curva; con su padding, el texto queda alineado con el contenido */
+  translate: 0 -50%;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1;
+}
+
 /* Portada: el nombre gigante, con la foto entre las dos palabras.
    --alto es el alto del bloque y todo lo demás sale de ahí. Es el 38% del ancho,
    pero se achica si la pantalla es baja: --resto es lo que ocupan la cabecera y la
@@ -175,11 +201,12 @@
     font-size: var(--letra);
     line-height: 0.82;
     letter-spacing: -0.055em;
+    white-space: nowrap; /* si no, en pantallas muy angostas .contorno y la palabra quedan en dos renglones */
   }
 
   /* Orden de las capas: Felipe, foto, Lamothe. */
-  span { position: relative; }
-  span:last-child { z-index: 2; }
+  h1 > span { position: relative; }
+  h1 > span:last-child { z-index: 2; }
 
   img {
     position: absolute;
@@ -192,11 +219,151 @@
   }
 
   /* Entrada: solo movimiento, sin transparencia, así el nombre se ve desde el primer momento. */
-  span, img { animation: subir 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  h1 > span, img { animation: subir 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* Primera visita: el nombre se dibuja (0 a 1400 ms) y después se rellena (1400 a 2000 ms).
+   Documento.tsx pone data-entrada en <html>; sin esa marca, el contorno no se muestra.
+   El relleno es el texto real, así que al terminar no hay ningún salto. */
+.contorno { display: none; }
+
+[data-entrada] .portada {
+  --curva: cubic-bezier(0.37, 0, 0.63, 1);
+
+  h1 > span { animation: none; }
+  .relleno { animation: rellenar 600ms 1400ms var(--curva) backwards; }
+
+  /* Apoyado en la línea de base y sin ocupar lugar: queda justo sobre el texto en cualquier tamaño. */
+  .contorno {
+    display: inline;
+    width: 1em;
+    height: 1em;
+    margin: -1em -1em 0 0;
+    vertical-align: baseline;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 36;
+    opacity: 0;
+    animation: rellenar 600ms 1400ms var(--curva) reverse backwards;
+
+    @media (width >= 48rem) { stroke-width: 22; }
+  }
+
+  /* Cada contorno mide 1 (pathLength). El hueco es más largo que el trazo y arranca pasado
+     el final, para que no asome un punto antes de tiempo. */
+  path {
+    stroke-dasharray: 1 1.1;
+    animation: trazar 800ms var(--curva) backwards;
+  }
+}
+
+@keyframes rellenar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes trazar {
+  from { stroke-dashoffset: 1.05; }
 }
 
 @keyframes subir {
   from { translate: 0 8%; }
+}
+
+/* Música: un vinilo que asoma de su funda, en 4:3. Musica.tsx define --vuelta, --cambio y los colores.
+   Al cambiar --vuelta, las transiciones se encadenan con sus demoras: el vinilo entra (0 a 32%),
+   todo gira 180 grados junto con el color de la sección (32 a 68%) y sale el disco nuevo (68 a 100%). */
+.musica {
+  --paso: calc(var(--cambio) * 0.32);
+  --giro: calc(var(--cambio) * 0.36);
+
+  touch-action: pan-y pinch-zoom; /* deja libre el gesto hacia los costados */
+  transition: background-color var(--giro) var(--paso), color var(--giro) var(--paso);
+
+  .giro {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    transform-style: preserve-3d;
+    transform: perspective(75rem) rotateX(calc(var(--vuelta) * 180deg));
+    transition: transform var(--giro) var(--paso) ease-in-out;
+  }
+
+  .cara {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+
+  .cara:last-child { transform: rotateX(180deg); }
+
+  .funda, .vinilo {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    aspect-ratio: 1;
+  }
+
+  .funda {
+    left: 0;
+    width: 62%;
+    background: color-mix(in srgb, var(--panel), var(--tinta) 15%); /* hasta que carga la tapa */
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 35%, transparent), 0.25rem 0 1.25rem rgb(0 0 0 / 0.3);
+
+    img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  }
+
+  /* El borde claro lo separa del fondo en los discos oscuros, igual que a la funda. */
+  .vinilo {
+    left: 42%;
+    width: 58%;
+    border-radius: 50%;
+    background:
+      conic-gradient(from 20deg, transparent, rgb(255 255 255 / 0.2) 8%, transparent 18% 50%, rgb(255 255 255 / 0.2) 58%, transparent 68%),
+      repeating-radial-gradient(#0c0c0c 0 3px, #1a1a1a 5px 6px);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tinta) 55%, transparent);
+    transform: translateX(-69%);
+    transition: transform var(--paso) ease-in-out;
+  }
+
+  .al-frente .vinilo {
+    transform: none;
+    transition-delay: calc(var(--paso) + var(--giro));
+  }
+
+  /* Gira una vuelta durante el cambio y, con el mouse encima, a 33 revoluciones por minuto. */
+  .etiqueta {
+    position: absolute;
+    inset: 32%;
+    display: grid;
+    place-content: center;
+    border-radius: 50%;
+    container-type: inline-size;
+    background: var(--panel);
+    color: var(--tinta);
+    box-shadow: 0 0 0 2px var(--tinta);
+    transform: rotate(calc(var(--vuelta) * 360deg));
+    transition: transform var(--cambio) ease-in-out;
+    animation: girar 1.8s linear infinite paused;
+
+    span { translate: 0 -160%; font-size: 13cqw; font-weight: 800; line-height: 1; }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 45%;
+      border-radius: 50%;
+      background: var(--tinta);
+    }
+  }
+
+  @media (hover: hover) {
+    .vinilo:hover .etiqueta { animation-play-state: running; }
+  }
+}
+
+@keyframes girar {
+  to { rotate: 360deg; }
 }
 
 /* Aparición al bajar, sin JavaScript: el avance depende del scroll. Si el navegador

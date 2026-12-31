@@ -26,6 +26,16 @@ export const proyectos: Proyecto[] = [
   { clave: "avengers", nombre: "Avengers", color: "#0f3d2e", capturas: true },
 ];
 
+// Los de la sección Música, en orden. fondo y texto: los colores de la sección.
+// tapa: la imagen de 640 px que publica Spotify. Se carga desde ahí: no se guarda una copia en el repositorio.
+export const discos = [
+  { titulo: "The Dark Side of the Moon", artista: "Pink Floyd", fondo: "#2a1a4a", texto: "#f4f0ff", enlace: "https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv", tapa: "https://i.scdn.co/image/ab67616d0000b273db216ca805faf5fe35df4ee6" },
+  { titulo: "Back in Black", artista: "AC/DC", fondo: "#161616", texto: "#ffffff", enlace: "https://open.spotify.com/album/6mUdeDZCsExyJLMdAfDuwh", tapa: "https://i.scdn.co/image/ab67616d0000b273ff191d7fbdb5a13eaf84132b" },
+  { titulo: "Random Access Memories", artista: "Daft Punk", fondo: "#d9a441", texto: "#1f1503", enlace: "https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa", tapa: "https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f542d937" },
+  { titulo: "Discovery", artista: "Daft Punk", fondo: "#6fd6c9", texto: "#06231f", enlace: "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc", tapa: "https://i.scdn.co/image/ab67616d0000b2731e81bff9807a9e629fce5ade" },
+  { titulo: "Brothers in Arms", artista: "Dire Straits", fondo: "#c9dfe8", texto: "#10212e", enlace: "https://open.spotify.com/album/1NF8WUbdC632SIwixiWrLh", tapa: "https://i.scdn.co/image/ab67616d0000b27348cd811e6c34abd3ff00d15f" },
+];
+
 // Enlaces al código exacto. Apuntan a un commit fijo para que las líneas no se corran.
 const CETIS = "https://github.com/felipelamothe/Cetis/blob/582012402fde302157f2fd2a5af1f75466c13160/apps/api";
 const ESTUDIOYA = "https://github.com/Isidrofer/EstudioYA/blob/d0960116e7b4812c3048ff8400bff30f9598f0d7";
